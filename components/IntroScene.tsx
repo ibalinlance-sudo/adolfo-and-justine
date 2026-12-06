@@ -2,9 +2,9 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import { weekdayOf } from "@/lib/date";
-import Monogram from "./Monogram";
+import Monogram, { CoupleName } from "./Monogram";
 import { defaultWedding } from "@/lib/wedding";
-import { BOUQUETS, bouquetSrc, openingPalette, type OpeningPalette } from "@/lib/opening";
+import { BOUQUETS, bouquetSrc, openingPalette, tint as tintHex, type OpeningPalette } from "@/lib/opening";
 
 // closed → opening (seal + flap) → rising (card drawn out) → ready (card stays in the envelope, photos fan out,
 // "View Invitation" button) → leaving → open
@@ -172,7 +172,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
       <div className="intro-content">
         <header className="intro-head">
           {o.eyebrow && <p className="intro-eyebrow">{o.eyebrow}</p>}
-          <h1 className="intro-names">{wedding.bride} <span className="amp">&amp;</span> {wedding.groom}</h1>
+          <h1 className="intro-names"><CoupleName /></h1>
           <p className="intro-date">{weekday} <i /> {wedding.dateLabel}</p>
         </header>
 
@@ -191,7 +191,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
               <span className="card-body">
                 {o.invited && <span className="card-invited">{o.invited}</span>}
                 {o.to && <span className="card-to">{o.to}</span>}
-                <span className="card-names">{wedding.bride} <i>&amp;</i> {wedding.groom}</span>
+                <span className="card-names">{wedding.groom} <i>&amp;</i> {wedding.bride}</span>
                 <span className="card-when">
                   <span>{weekday.slice(0, 3)}</span>
                   <b>{Number(wedding.dateISO.slice(8, 10))}</b>
@@ -249,8 +249,8 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
           )}
 
           <span className="env-seal">
-            <span className="seal-half seal-l"><SealBody id="l" p={pal} /></span>
-            <span className="seal-half seal-r"><SealBody id="r" p={pal} /></span>
+            <span className="seal-half seal-l"><SealBody id="l" p={pal} src={wedding.sealImage} /></span>
+            <span className="seal-half seal-r"><SealBody id="r" p={pal} src={wedding.sealImage} /></span>
           </span>
         </button>
 
@@ -297,9 +297,9 @@ function Flourish({ sprig }: { sprig?: boolean }) {
 }
 
 /* ───────── envelope artwork (SVG) ───────── */
-// Matte envelope, striped liner with line-drawn peonies, wax seal. Colours come from the dashboard (lib/opening.ts).
+// Matte wine envelope, pastel watercolor liner with gold ribbons and sprinkles, wax seal. Colours come from the dashboard (lib/opening.ts).
 
-const SHADOW = "#252b0a";
+const SHADOW = "#2a0509";
 type P = { p: OpeningPalette };
 
 // matte paper: fine tooth + soft mottling, multiplied over the flat colour
@@ -308,12 +308,12 @@ function PaperDefs({ id }: { id: string }) {
     <>
       <filter id={`grain-${id}`} x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="1.4" numOctaves="2" seed="4" result="n" />
-        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.14  0 0 0 0 0.04  0 0 0 0.11 0" />
+        <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.16  0 0 0 0 0.03  0 0 0 0 0.05  0 0 0 0.11 0" />
         <feComposite in2="SourceGraphic" operator="in" />
       </filter>
       <filter id={`mottle-${id}`} x="0" y="0" width="100%" height="100%">
         <feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="3" seed="11" result="m" />
-        <feColorMatrix in="m" type="matrix" values="0 0 0 0 0.2  0 0 0 0 0.24  0 0 0 0 0.06  0 0 0 0.09 -0.02" />
+        <feColorMatrix in="m" type="matrix" values="0 0 0 0 0.26  0 0 0 0 0.04  0 0 0 0 0.08  0 0 0 0.09 -0.02" />
         <feComposite in2="SourceGraphic" operator="in" />
       </filter>
       {/* paper tooth lit from the top-left: tiny highlights and pits */}
@@ -406,73 +406,53 @@ function FlapInner({ p }: P) {
     <svg className="env-svg flap-svg" viewBox="0 0 600 240" preserveAspectRatio="none" aria-hidden>
       <defs><LinerPattern id="flapin" p={p} /></defs>
       <path d={d} fill={p.env} />
-      {/* liner sits inside an olive border, like a lined envelope */}
+      {/* liner sits inside a border of the envelope paper, like a lined envelope */}
       <path d={d} fill="url(#liner-flapin)" transform="translate(300 240) scale(.9) translate(-300 -240)" />
     </svg>
   );
 }
 
-// ruffled ring of n petals around radius r (wobble makes it look hand-drawn)
-function ruffle(r: number, n: number, rot: number, wobble = 0.12) {
-  const pt = (a: number, rr: number) => `${(Math.cos(a) * rr).toFixed(1)} ${(Math.sin(a) * rr).toFixed(1)}`;
-  let d = "";
-  for (let i = 0; i < n; i++) {
-    const a = rot + (i / n) * Math.PI * 2, b = rot + ((i + 1) / n) * Math.PI * 2;
-    const k = 1 + Math.sin(i * 2.3 + r) * wobble;
-    d += `${i ? "" : `M${pt(a, r * 0.8)}`} C${pt(a + 0.08, r * 1.12 * k)} ${pt(b - 0.08, r * 1.12 * k)} ${pt(b, r * 0.8)} `;
-  }
-  return d + "Z";
-}
+// gold sprinkles on the liner (deterministic, so server and client agree)
+const specks = Array.from({ length: 64 }, (_, i) => ({
+  x: +(rand(i, 7) * 600).toFixed(1), y: +(rand(i, 8) * 414).toFixed(1), r: +(0.6 + rand(i, 9) ** 2 * 3).toFixed(2), o: +(0.55 + rand(i, 10) * 0.45).toFixed(2),
+}));
 
-function Leaf({ x, y, a, s = 1, p }: P & { x: number; y: number; a: number; s?: number }) {
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${a}) scale(${s})`} stroke={p.ink} strokeWidth={1 / s} strokeLinecap="round">
-      <path d="M0 0 C 18 -20, 62 -22, 92 0 C 62 20, 18 18, 0 0 Z" fill={p.petal} />
-      <path d="M2 0 Q 46 -3 88 0" fill="none" />
-      {[18, 34, 50, 66].map((v) => <path key={v} d={`M${v} -1 Q ${v + 8} -8 ${v + 14} -12 M${v} 1 Q ${v + 8} 8 ${v + 14} 11`} fill="none" />)}
-    </g>
-  );
-}
-
-// line-drawn peony: blush petals, wine outlines (after the reference liner)
-function Peony({ x, y, s = 1, rot = 0, p }: P & { x: number; y: number; s?: number; rot?: number }) {
-  const line = { stroke: p.ink, strokeWidth: 1.1 / s, strokeLinejoin: "round" as const };
-  const rings: [number, number, string][] = [[64, 12, p.petal], [54, 11, p.petalLight], [44, 10, p.petal], [34, 9, p.petalLight], [24, 8, p.petal], [14, 6, p.petalLight]];
-  return (
-    <g transform={`translate(${x} ${y}) rotate(${rot}) scale(${s})`}>
-      {rings.map(([r, n, fill], i) => <path key={i} d={ruffle(r, n, i * 0.37)} fill={fill} {...line} />)}
-      {/* petal creases */}
-      {Array.from({ length: 14 }, (_, i) => {
-        const a = (i / 14) * Math.PI * 2 + 0.2, r1 = 18 + (i % 3) * 12;
-        return <path key={i} d={`M${(Math.cos(a) * r1).toFixed(1)} ${(Math.sin(a) * r1).toFixed(1)} q ${(Math.cos(a + 1.2) * 6).toFixed(1)} ${(Math.sin(a + 1.2) * 6).toFixed(1)} ${(Math.cos(a) * 9).toFixed(1)} ${(Math.sin(a) * 9).toFixed(1)}`} fill="none" {...line} />;
-      })}
-    </g>
-  );
-}
-
+// pastel watercolor liner: blush washes bleeding in from the corners, flowing gold-leaf ribbons and gold sprinkles
 function LinerPattern({ id, p }: P & { id: string }) {
   return (
     <>
-      <pattern id={`linerstripes-${id}`} width="44" height="44" patternUnits="userSpaceOnUse">
-        <rect width="44" height="44" fill={p.stripe1} />
-        <rect x="22" width="22" height="44" fill={p.stripe2} />
-      </pattern>
+      <filter id={`wc-${id}`} x="-30%" y="-30%" width="160%" height="160%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="3" seed="5" result="n" />
+        <feDisplacementMap in="SourceGraphic" in2="n" scale="80" xChannelSelector="R" yChannelSelector="G" result="d" />
+        <feGaussianBlur in="d" stdDeviation="10" />
+      </filter>
+      <linearGradient id={`goldline-${id}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stopColor={tintHex(p.petal, -0.25)} /><stop offset=".35" stopColor={p.petalLight} />
+        <stop offset=".6" stopColor={p.petal} /><stop offset="1" stopColor={p.petalLight} />
+      </linearGradient>
       <pattern id={`liner-${id}`} width="600" height="414" patternUnits="userSpaceOnUse">
-        <rect width="600" height="414" fill={`url(#linerstripes-${id})`} />
-        {/* stems */}
-        <g fill="none" stroke={p.ink} strokeWidth="1.3">
-          <path d="M300 120 C 330 170, 360 210, 420 250" /><path d="M300 120 C 250 170, 200 220, 150 260" />
-          <path d="M470 70 C 450 120, 430 170, 420 250" />
+        <rect width="600" height="414" fill={p.stripe1} />
+        <g filter={`url(#wc-${id})`}>
+          <ellipse cx="30" cy="70" rx="150" ry="120" fill={p.stripe2} opacity=".8" />
+          <ellipse cx="-10" cy="340" rx="170" ry="150" fill={p.ink} opacity=".5" />
+          <ellipse cx="590" cy="40" rx="170" ry="130" fill={p.ink} opacity=".55" />
+          <ellipse cx="610" cy="300" rx="140" ry="170" fill={p.stripe2} opacity=".8" />
+          <ellipse cx="300" cy="430" rx="170" ry="70" fill={p.stripe2} opacity=".5" />
+          <ellipse cx="330" cy="-10" rx="210" ry="80" fill={p.stripe2} opacity=".7" />
+          <ellipse cx="180" cy="10" rx="120" ry="60" fill={p.ink} opacity=".35" />
         </g>
-        <Leaf x={330} y={170} a={-35} s={0.9} p={p} /><Leaf x={270} y={170} a={215} s={0.9} p={p} />
-        <Leaf x={440} y={150} a={-70} s={0.8} p={p} /><Leaf x={200} y={225} a={160} s={0.8} p={p} />
-        <Leaf x={380} y={225} a={10} s={0.85} p={p} /><Leaf x={455} y={110} a={-10} s={0.7} p={p} />
-        <Peony x={300} y={110} s={1.05} rot={8} p={p} />
-        <Peony x={485} y={60} s={0.85} rot={-20} p={p} />
-        <Peony x={130} y={70} s={0.8} rot={30} p={p} />
-        <Peony x={300} y={300} s={1} rot={-12} p={p} />
-        <Peony x={560} y={250} s={0.85} rot={14} p={p} />
-        <Peony x={40} y={260} s={0.85} rot={-30} p={p} />
+        <g fill="none" stroke={`url(#goldline-${id})`} strokeLinecap="round">
+          <path d="M-10 110 C 60 150, 30 220, 110 270 S 150 370, 230 430" strokeWidth="3.4" />
+          <path d="M-10 140 C 50 180, 10 250, 92 300 S 122 392, 192 430" strokeWidth="1.3" opacity=".85" />
+          <path d="M610 -10 C 540 50, 590 120, 520 180 S 470 300, 560 430" strokeWidth="3.2" />
+          <path d="M612 22 C 560 80, 602 150, 542 210 S 502 320, 590 430" strokeWidth="1.2" opacity=".85" />
+          {/* a ribbon across the top: the part of the liner seen when the flap opens */}
+          <path d="M60 -10 C 150 70, 250 20, 330 70 S 470 110, 560 40" strokeWidth="2.6" />
+          <path d="M80 -10 C 160 52, 260 6, 340 52 S 480 90, 580 20" strokeWidth="1" opacity=".8" />
+        </g>
+        <g fill={p.petal}>
+          {specks.map((d, i) => <circle key={i} cx={d.x} cy={d.y} r={d.r} opacity={d.o} />)}
+        </g>
       </pattern>
     </>
   );
@@ -488,7 +468,8 @@ function EnvelopeLiner({ id, p }: P & { id: string }) {
   );
 }
 
-function SealBody({ id, p }: P & { id: string }) {
+function SealBody({ id, p, src }: P & { id: string; src?: string }) {
+  if (src) return <img className="seal-img" src={src} alt="" fetchPriority="high" draggable={false} />;
   return (
     <>
       <WaxSeal id={id} p={p} />

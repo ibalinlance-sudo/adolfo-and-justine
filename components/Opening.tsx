@@ -5,6 +5,7 @@ import { weekdayOf } from "@/lib/date";
 import { useHiddenSections, useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
 import IntroScene, { type Stage } from "./IntroScene";
+import GoldSparkle, { sparkle } from "./GoldSparkle";
 import { menuSections } from "@/lib/sections";
 
 
@@ -97,6 +98,9 @@ export default function Opening() {
     if (stage !== "closed") return;
     window.scrollTo({ top: 0 });
     startMusic();
+    // gold sprinkles burst from the seal as it cracks
+    const seal = document.querySelector(".env-seal")?.getBoundingClientRect();
+    if (seal) setTimeout(() => sparkle(seal.left + seal.width / 2, seal.top + seal.height / 2, "burst"), 260);
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setStage("rising");
       later(400, "ready");
@@ -140,6 +144,7 @@ export default function Opening() {
     <>
       {/* ── Opening scene ── */}
       {stage !== "open" && <IntroScene stage={stage} guest={guest} onOpen={open} onView={view} />}
+      <GoldSparkle />
 
       {/* ── Nav ── */}
       <header className={`nav ${solid ? "solid" : ""} ${menu ? "menu-open" : ""}`}>
@@ -161,7 +166,7 @@ export default function Opening() {
           </div>
         </div>
         <div className="menu-panel">
-          <p className="menu-eyebrow">The Wedding of {wedding.bride} &amp; {wedding.groom}</p>
+          <p className="menu-eyebrow">The Wedding of {wedding.groom} &amp; {wedding.bride}</p>
           <ol>
             {sections.map(([label, id], i) => (
               <li key={id} style={{ transitionDelay: menu ? `${0.15 + i * 0.05}s` : "0s" }}>

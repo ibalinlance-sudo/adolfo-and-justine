@@ -72,7 +72,9 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
   const [err, setErr] = useState("");
   const first = useRef<HTMLInputElement>(null);
   const body = useRef<HTMLDivElement>(null);
+  const { sealImage } = useWedding();
   useVisualViewport();
+
 
   useEffect(() => {
     document.body.classList.add("locked");
@@ -185,7 +187,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
 
         {status === "done" ? (
           <div className="rm-done">
-            <div className="rm-seal"><Monogram /></div>
+            <div className={`rm-seal ${sealImage ? "rm-seal-pic" : ""}`}>{sealImage ? <img src={sealImage} alt="" /> : <Monogram />}</div>
             <h3 className="rm-title">Thank you{name ? `, ${name.trim().split(/\s+/)[0]}` : ""}!</h3>
             <p className="rm-lead">
               {attending === "yes"
@@ -198,7 +200,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
         ) : (
           <form onSubmit={submit} noValidate>
             <header className="rm-head">
-              <Monogram />
+              {sealImage ? <img className="rm-head-seal" src={sealImage} alt="" /> : <Monogram />}
               <h3 id="rm-title" className="rm-title">Will you join us?</h3>
               <p className="rm-eyebrow">Kindly reply by {deadline}</p>
               {search ? (

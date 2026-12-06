@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { useWedding, useHiddenSections } from "./WeddingProvider";
+import { CoupleName } from "./Monogram";
 import { weddingDate, weekdayOf } from "@/lib/date";
 import { defaultWedding, type PhotoSlot } from "@/lib/wedding";
 
@@ -90,7 +91,7 @@ export default function Hero() {
         {slides.map((s, i) => (
           <picture key={i} className={`hero-slide ${i === slide ? "on" : ""}`}>
             {s.m && s.d && <source media="(min-width: 760px)" srcSet={s.d} />}
-            <img src={s.m ?? s.d} alt={i === 0 ? `${wedding.bride} and ${wedding.groom}` : ""}
+            <img src={s.m ?? s.d} alt={i === 0 ? `${wedding.groom} and ${wedding.bride}` : ""}
               loading={i < 2 ? "eager" : "lazy"} decoding="async" fetchPriority={i === 0 ? "high" : "auto"} />
           </picture>
         ))}
@@ -99,7 +100,7 @@ export default function Hero() {
 
       <div className="hero-inner">
         <p className="hero-eyebrow">We&rsquo;re getting married!</p>
-        <h1>{wedding.bride} <span className="amp">&amp;</span> {wedding.groom}</h1>
+        <h1><CoupleName /></h1>
 
         <p className="hero-date">{weekdayOf(wedding)}, {wedding.dateLabel}</p>
         <p className="hero-meta">

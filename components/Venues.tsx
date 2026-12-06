@@ -62,11 +62,13 @@ export function VenueSlides({ images, alt, delay }: { images: string[]; alt: str
   );
 }
 
-function Venue({ v, i }: { v: ReturnType<typeof useWedding>["ceremony"]; i: number }) {
+type V = ReturnType<typeof useWedding>["ceremony"];
+
+function Venue({ v, i, wide }: { v: V; i: number; wide?: boolean }) {
   const slot = usePhotoSlot(v.image);
   const images = v.images?.length ? v.images : [slot.d ?? slot.m].filter(Boolean) as string[];
   return (
-    <article className={`venue reveal d${i + 1}`}>
+    <article className={`venue reveal d${i + 1} ${wide ? "venue-wide" : ""}`}>
       {images.length > 0 && <VenueSlides images={images} alt={v.name} delay={SLIDE_MS} />}
       <div className="venue-body">
         <div className="venue-top">
@@ -75,6 +77,7 @@ function Venue({ v, i }: { v: ReturnType<typeof useWedding>["ceremony"]; i: numb
         </div>
         <h3 className="venue-name">{v.name}</h3>
         {v.address && <p className="venue-addr">{v.address}</p>}
+        {v.note && <p className="venue-note">{v.note}</p>}
 
         {v.mapUrl && (
           <div className="venue-map">
@@ -96,6 +99,14 @@ function Venue({ v, i }: { v: ReturnType<typeof useWedding>["ceremony"]; i: numb
 
 export default function Venues() {
   const wedding = useWedding();
+  const { ceremony: c, reception: r } = wedding;
+  // same place for both → one card: "Ceremony & Reception", the ceremony time and the reception after it
+  const same = !!c.name.trim() && c.name.trim().toLowerCase() === r.name.trim().toLowerCase();
+  const combined: V | null = same ? {
+    ...c, label: `${c.label} & ${r.label}`,
+    images: c.images?.length ? c.images : r.images,
+    note: r.time ? `The ceremony begins at ${c.time}; the reception ${r.time.charAt(0).toLowerCase()}${r.time.slice(1)} at the same venue.` : "",
+  } : null;
 
   return (
     <section id="details" className="section sec-ivory grain">
@@ -106,8 +117,9 @@ export default function Venues() {
           <div className="rule" />
         </header>
 
-        <div className="venues">
-          {[wedding.ceremony, wedding.reception].map((v, i) => <Venue key={v.label} v={v} i={i} />)}
+        <div className={`venues ${combined ? "is-combined" : ""}`}>
+          {combined ? <Venue v={combined} i={0} wide />
+            : [c, r].map((v, i) => <Venue key={v.label} v={v} i={i} />)}
         </div>
 
         {wedding.schedule.length > 0 && (

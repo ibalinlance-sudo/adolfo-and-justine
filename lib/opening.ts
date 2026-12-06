@@ -2,12 +2,12 @@
 // is drawn from the palette built here; light and dark tones are derived from the chosen colours.
 
 export const OPENING_COLORS: { key: string; label: string; hint: string; def: string }[] = [
-  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#97a45b" },
-  { key: "stripe1", label: "Liner stripe 1", hint: "Dark stripe inside the envelope", def: "#651527" },
-  { key: "stripe2", label: "Liner stripe 2", hint: "Light stripe inside the envelope", def: "#c25a6b" },
-  { key: "petal", label: "Liner flowers", hint: "Peonies and leaves printed on the liner", def: "#f2aaa7" },
-  { key: "ink", label: "Flower outlines", hint: "Line drawing of the liner flowers", def: "#8a2a3b" },
-  { key: "seal", label: "Wax seal", hint: "The seal that cracks open", def: "#6f1f28" },
+  { key: "envelope", label: "Envelope", hint: "The paper of the envelope and its flap", def: "#7e0d1f" },
+  { key: "stripe1", label: "Liner paper", hint: "Pastel paper inside the envelope", def: "#fde6ec" },
+  { key: "stripe2", label: "Liner watercolor", hint: "Soft blush washes on the liner", def: "#f2a9ba" },
+  { key: "petal", label: "Liner gold", hint: "Gold ribbons and sprinkles on the liner", def: "#d4a845" },
+  { key: "ink", label: "Liner deep wash", hint: "Darker rose washes in the liner corners", def: "#c76f7f" },
+  { key: "seal", label: "Wax seal", hint: "Only used when no seal picture is set", def: "#7e0d1f" },
 ];
 
 const HEX = /^#[0-9a-f]{6}$/i;
@@ -42,23 +42,23 @@ export type OpeningPalette = ReturnType<typeof openingPalette>;
 export function openingPalette(colors: Record<string, string> | undefined) {
   const set = (k: string) => { const v = colors?.[k]; return v && HEX.test(v) ? v.toLowerCase() : null; };
   const def = (k: string) => OPENING_COLORS.find((c) => c.key === k)!.def;
-  const env = set("envelope"), petal = set("petal"), seal = set("seal");
+  const env = set("envelope") ?? def("envelope"), petal = set("petal") ?? def("petal"), seal = set("seal") ?? def("seal");
   return {
-    env: env ?? def("envelope"),
-    envLight: env ? tint(env, 0.05) : "#9eab62",
-    envLighter: env ? tint(env, 0.08) : "#a2ae66",
-    envShade: env ? tint(env, -0.07) : "#8c994f",
-    envDeep: env ? tint(env, -0.11) : "#879449",
-    edge: env ? tint(env, 0.45) : "#cfd99c",
+    env,
+    envLight: tint(env, 0.05),
+    envLighter: tint(env, 0.08),
+    envShade: tint(env, -0.07),
+    envDeep: tint(env, -0.11),
+    edge: tint(env, 0.35),
     stripe1: set("stripe1") ?? def("stripe1"),
     stripe2: set("stripe2") ?? def("stripe2"),
-    petal: petal ?? def("petal"),
-    petalLight: petal ? tint(petal, 0.2) : "#f7bdb9",
+    petal,
+    petalLight: tint(petal, 0.45),
     ink: set("ink") ?? def("ink"),
-    waxHi: seal ? scale(seal, 1.48) : "#a5413f",
-    wax: seal ?? def("seal"),
-    waxDark: seal ? scale(seal, 0.52) : "#3a0c13",
-    waxIn1: seal ? scale(seal, 0.74) : "#521620",
-    waxIn2: seal ? scale(seal, 1.05) : "#74242d",
+    waxHi: scale(seal, 1.48),
+    wax: seal,
+    waxDark: scale(seal, 0.52),
+    waxIn1: scale(seal, 0.74),
+    waxIn2: scale(seal, 1.05),
   };
 }

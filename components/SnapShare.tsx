@@ -64,7 +64,7 @@ export default function SnapShare() {
     setTouch(navigator.maxTouchPoints > 0);
   }, []);
 
-  const couple = `${wedding.bride} & ${wedding.groom}`;
+  const couple = `${wedding.groom} & ${wedding.bride}`;
   const text = `You're invited to the wedding of ${couple}! ${wedding.hashtag ?? ""}`.trim();
   const links = useMemo(() => {
     if (!url) return [];
@@ -89,7 +89,7 @@ export default function SnapShare() {
   const saveQr = () => {
     const a = document.createElement("a");
     a.href = qrPng(url);
-    a.download = `${wedding.bride}-${wedding.groom}-invitation-QR.png`.replace(/\s+/g, "-");
+    a.download = `${wedding.groom}-${wedding.bride}-invitation-QR.png`.replace(/\s+/g, "-");
     a.click();
   };
 

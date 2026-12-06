@@ -1,5 +1,5 @@
 "use client";
-import { defaultWedding, type Hotel, type Wedding } from "@/lib/wedding";
+import { defaultWedding, type Hotel, type Place, type Wedding } from "@/lib/wedding";
 import { Area, Card, ObjectList, PhotoGrid, Section, Text } from "./fields";
 import { SlotEditor } from "./OpeningEditor";
 
@@ -42,6 +42,17 @@ export default function StayEditor({ c, up, connected }: { c: Wedding; up: Up; c
               </label>
             </>
           )} />
+      </Card>
+      <Card title="Nearby spots (While You’re Here)">
+        <Text label="Heading" value={a.placesTitle ?? ""} onChange={(v) => set({ placesTitle: v })} />
+        <Area label="Intro" value={a.placesIntro ?? ""} onChange={(v) => set({ placesIntro: v })} hint="Leave empty to hide it." />
+        <ObjectList<Place> label="Spots" items={a.places ?? []} addLabel="Add spot" onChange={(v) => set({ places: v })}
+          make={() => ({ name: "", area: "", kind: "", note: "", mapUrl: "" })}
+          titleOf={(it) => it.name} subOf={(it) => (it.hidden ? "hidden" : [it.kind, it.area].filter(Boolean).join(" · "))}
+          fields={[
+            { key: "name", label: "Name" }, { key: "area", label: "Town / area" }, { key: "kind", label: "Kind (e.g. Food, Nature)" },
+            { key: "mapUrl", label: "Google Maps link", wide: true }, { key: "note", label: "Why you love it", type: "area" },
+          ]} />
       </Card>
     </Section>
   );

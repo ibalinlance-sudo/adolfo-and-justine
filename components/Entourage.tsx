@@ -5,6 +5,7 @@
 import { siteEntourage, customGroups, type Group as GroupKey } from "@/lib/entourage";
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
+import Monogram from "./Monogram";
 
 type Col = { title?: string; names: string[] };
 
@@ -100,10 +101,15 @@ export default function Entourage() {
         <div className="shade" />
       </div>
       <div className="section entourage">
+        <span className="ent-glow" aria-hidden />
         <div className="container ent-wrap">
           <header className="ent-head reveal">
+            <Monogram className="ent-mono" />
             <h2 className="ent-heading">The Entourage</h2>
             {wedding.entourageFamilies && <p className="ent-families">{wedding.entourageFamilies}</p>}
+            <span className="ent-orn" aria-hidden>
+              <svg viewBox="0 0 160 14"><path d="M6 7H62M98 7H154" /><path d="M80 2 85 7 80 12 75 7Z" /><path d="M74 7q-6-6-12-3q5 4 12 3ZM86 7q6-6 12-3q-5 4-12 3Z" /></svg>
+            </span>
           </header>
 
           <Pair left={{ title: "Parents of the Groom", names: names("parentsGroom") }} right={{ title: "Parents of the Bride", names: names("parentsBride") }} />

@@ -5,54 +5,59 @@ import type { CustomFont, FontRole, Sizes } from "./theme";
 // ─────────────────────────────────────────────────────────────
 
 export const defaultWedding = {
-  // The site shows the bride first: "Cath & Gener"
-  groom: "Gener",
-  bride: "Cath",
-  groomFull: "Gener", // TODO: full names for the invitation card
-  brideFull: "Cath",
-  monogram: ["C", "G"] as [string, string],
-  monogramImage: "/monogram/monogram-web.png", // transparent PNG, dark shapes (made from monogram.png)
-  hashtag: "#CATHchuredbyGENER",
+  // The site shows the groom first: "Adolfo & Justine"
+  groom: "Adolfo",
+  bride: "Justine",
+  groomFull: "Adolfo", // TODO: full names for the invitation card
+  brideFull: "Justine",
+  monogram: ["A", "J"] as [string, string],
+  monogramImage: "/monogram/monogram-web.png", // transparent PNG mask (made from monogram.png), painted gold in CSS
+  coupleNameImage: "/monogram/couplename-web.png", // "Adolfo and Justine" calligraphy mask (made from couplename.png), painted gold
+  sealImage: "/monogram/seal.webp", // wax seal on the envelope (made from seal.png)
+  hashtag: "#AdolfoAndJustine", // TODO: confirm the couple's hashtag
 
   // ISO date with Philippine timezone offset (+08:00) — ceremony start
-  dateISO: "2027-01-17T12:30:00+08:00",
-  dateLabel: "January 17, 2027",
+  dateISO: "2026-12-16T15:00:00+08:00",
+  dateLabel: "December 16, 2026",
 
   meta: {
-    title: "Cath & Gener · January 17, 2027",
-    description: "You are cordially invited to celebrate the wedding of Cath & Gener on January 17, 2027 at St. Therese of the Child Jesus Parish, Lipa City.",
-    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (1200×630) — made from public/monogram/LinkPreview.png
+    title: "Adolfo & Justine · December 16, 2026 · Wedding Invitation",
+    description: "Together with their families, Adolfo & Justine invite you to celebrate their wedding on Wednesday, December 16, 2026 at 3:00 PM, Casa Terrazola, Silang, Cavite. Open the invitation for the details and kindly RSVP.",
+    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (1200×630, ~60 KB) — made from public/og/LinkPreview.png
     image: "/og/link-preview.jpg",
   },
 
   // Background music. TikTok links can't be played directly — save the song as an mp3
   // in /public/music and set e.g. "/music/song.mp3". Source: https://vt.tiktok.com/ZSpDoaxwU/
-  music: "/audio/WALONG%20BILYON%20-%20TJ%20Monterde%20(Wedding%20Version)%20(1)%20(mp3cut.net).mp3", // "Walong Bilyon (Wedding Version)" — TJ Monterde; loops after the envelope opens
+  music: "/audio/Kelsey%20Hart%20-%20Life%20With%20You%20(Official%20Music%20Video).mp3", // "Life With You" — Kelsey Hart; loops after the envelope opens
 
   ceremony: {
     label: "Ceremony",
-    name: "St. Therese of the Child Jesus Parish",
-    address: "Santo Tomas-Lipa Rd, Talisay, Lipa City, 4217 Batangas, Philippines",
-    time: "12:30 PM",
+    note: "", // optional line under the address (filled in automatically when ceremony and reception share a venue)
+    name: "Casa Terrazola",
+    address: "Silang, Cavite, Philippines",
+    time: "3:00 PM",
     image: "ceremony",
-    images: ["/images/details/ceremony.jpg", "/images/details/ceremony2.jpg", "/images/details/ceremony3.png"] as string[],
-    mapUrl: "https://maps.app.goo.gl/YEJnsqiBcKgKbgqx8",
+    // ceremony and reception share a venue → the site shows them as one "Ceremony & Reception" card with these photos
+    images: ["/images/details/venue-1.webp", "/images/details/venue-2.webp"] as string[],
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Terrazola+Silang+Cavite",
   },
   reception: {
     label: "Reception",
-    name: "RML Garden Resort and Pavilion",
-    address: "Lipa City, Batangas, Philippines",
+    note: "",
+    name: "Casa Terrazola",
+    address: "Silang, Cavite, Philippines",
     time: "Immediately follows the ceremony",
     image: "reception",
-    images: ["/images/details/reception.png", "/images/details/reception2.png", "/images/details/reception3.jpg"] as string[],
-    mapUrl: "https://maps.app.goo.gl/Mps1cFuqhrH9KUAj8",
+    images: [] as string[],
+    mapUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Terrazola+Silang+Cavite",
   },
 
   // Save the Date film (YouTube), shown right after the calendar. Paste any YouTube link in the dashboard.
   // thumbnail: picture shown before playing (empty = YouTube's own thumbnail)
   video: {
     url: "https://youtu.be/nH8F-T9XVC4?si=H54xaErzBrUi-nN7",
-    thumbnail: "/images/landscape/couples%20(14).webp",
+    thumbnail: "/images/landscape/couples%20(4).webp",
     eyebrow: "A little film for you",
     title: "Save the Date",
   },
@@ -63,26 +68,26 @@ export const defaultWedding = {
     title: "Our Love Story",
     intro: "Every love story is beautiful, but ours is our favorite. Here are a few of the chapters that led us to forever.",
     chapters: [
-      { when: "Once upon a time", title: "The Day We Met", image: "/images/portrait/couples%20(17).webp",
+      { when: "Once upon a time", title: "The Day We Met", image: "/images/portrait/couples%20(1).webp",
         text: "It began on an ordinary day that turned out to be anything but. A simple hello, a shared laugh, and a conversation that neither of us wanted to end." },
-      { when: "Not long after", title: "Our First Date", image: "/images/portrait/couples%20(19).webp",
+      { when: "Not long after", title: "Our First Date", image: "/images/portrait/couples%20(6).webp",
         text: "Nervous smiles, good food and hours that felt like minutes. By the end of the night we both knew this was the start of something special." },
-      { when: "Through the years", title: "Growing Together", image: "/images/portrait/couples%20(20).webp",
+      { when: "Through the years", title: "Growing Together", image: "/images/portrait/couples%20(8).webp",
         text: "Adventures and quiet days, challenges and celebrations — through every season we learned that home is wherever we are together." },
-      { when: "One unforgettable day", title: "The Question", image: "/images/portrait/couples%20(25).webp",
+      { when: "One unforgettable day", title: "The Question", image: "/images/portrait/couples%20(9).webp",
         text: "With a full heart and a little trembling, one question was asked — and the answer was the easiest “yes” ever spoken." },
-      { when: "January 17, 2027", title: "Forever Begins", image: "/images/portrait/couples%20(27).webp",
+      { when: "December 16, 2026", title: "Forever Begins", image: "/images/portrait/couples%20(11).webp",
         text: "Now we begin our greatest chapter yet, and we would love for you to be there as we say “I do.”" },
     ] as StoryChapter[],
   },
 
   // Order of the day (edit times in the dashboard)
   schedule: [
-    { time: "12:30 PM", label: "Wedding Ceremony", note: "Parish of St. Therese of the Child Jesus" },
-    { time: "2:00 PM", label: "Photo Session" },
-    { time: "3:00 PM", label: "Cocktail Hour", note: "RML Garden Resort and Pavilion" },
-    { time: "5:30 PM", label: "Dinner Reception" },
-    { time: "7:00 PM", label: "End of Program" },
+    { time: "3:00 PM", label: "Wedding Ceremony", note: "Casa Terrazola" },
+    { time: "4:00 PM", label: "Photo Session" },
+    { time: "5:00 PM", label: "Cocktail Hour" },
+    { time: "6:00 PM", label: "Dinner Reception", note: "Casa Terrazola" },
+    { time: "9:00 PM", label: "End of Program" },
   ] as { time: string; label: string; note?: string }[],
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
@@ -90,52 +95,75 @@ export const defaultWedding = {
     eyebrow: "For Our Out-of-Town Guests",
     title: "Where to Stay",
     intro:
-      "Travelling from afar to celebrate with us? We are so grateful, and we want you to rest well. Here is a place in Lipa City we recommend for a comfortable stay, close to both the ceremony and the reception.",
-    note: "Rooms may fill up around the wedding date, so we suggest booking early. If you need any help planning your stay, don’t hesitate to reach out to us.",
+      "Travelling from afar to celebrate with us? We are so grateful, and we want you to rest well. Casa Terrazola is just a short drive from Tagaytay, so here are a few places we love and would happily recommend.",
+    note: "Rooms in Tagaytay fill up quickly in December, so we suggest booking early. If you need any help planning your stay, don’t hesitate to reach out to us.",
     hotels: [
       {
-        name: "Jet Hotel Lipa City",
-        address: "Lipa City, Batangas",
-        mapUrl: "https://maps.app.goo.gl/C8gXdVwGZb3GjBCd7",
-        note: "A cozy, convenient home base in the city, so you can relax and recharge before and after the celebration.",
-        images: ["/images/details/Hotel.jpg", "/images/details/Hotel2.jpg"],
+        name: "Taal Vista Hotel",
+        address: "Tagaytay City, Cavite",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Taal+Vista+Hotel+Tagaytay",
+        note: "A classic Tagaytay landmark with sweeping views of Taal Volcano. Perfect if you want to wake up to the cool breeze and a beautiful view.",
+        images: [],
+        hidden: false,
+      },
+      {
+        name: "Anya Resort Tagaytay",
+        address: "Tagaytay City, Cavite",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Anya+Resort+Tagaytay",
+        note: "A quiet, elegant boutique resort, our pick if you'd like to make a little getaway out of the weekend.",
+        images: [],
+        hidden: false,
+      },
+      {
+        name: "Escala Tagaytay",
+        address: "Tagaytay City, Cavite",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Escala+Tagaytay",
+        note: "A cozy, stylish stay with lovely views of Taal Lake. Great for couples and small groups of friends.",
+        images: [],
+        hidden: false,
+      },
+      {
+        name: "Nurture Wellness Village",
+        address: "Tagaytay City, Cavite",
+        mapUrl: "https://www.google.com/maps/search/?api=1&query=Nurture+Wellness+Village+Tagaytay",
+        note: "A peaceful garden retreat with a spa. Ideal for slowing down and recharging after a day of celebrating with us.",
+        images: [],
         hidden: false,
       },
     ] as Hotel[],
+    // "While you're here": places the couple recommends around Silang and Tagaytay (empty = hidden)
+    placesTitle: "While You’re Here",
+    placesIntro: "Staying a little longer? Here are a few of our favorite spots nearby, from sweeping views to warm bowls of bulalo.",
+    places: [
+      { name: "Sky Ranch Tagaytay", area: "Tagaytay City", kind: "Family fun", note: "Ride the giant Sky Eye for a view of Taal Lake, especially lovely at sunset.", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sky+Ranch+Tagaytay" },
+      { name: "Picnic Grove", area: "Tagaytay City", kind: "Nature", note: "Rolling lawns and fresh air. Bring a blanket and enjoy the ridge.", mapUrl: "https://www.google.com/maps/search/?api=1&query=Picnic+Grove+Tagaytay" },
+      { name: "Mahogany Market", area: "Tagaytay City", kind: "Food", note: "Where the locals go for a steaming bowl of bulalo on a cool Tagaytay day.", mapUrl: "https://www.google.com/maps/search/?api=1&query=Mahogany+Market+Tagaytay" },
+      { name: "Pink Sisters’ Adoration Chapel", area: "Tagaytay City", kind: "Faith", note: "A calm, prayerful chapel and a favorite stop for a quiet moment of thanks.", mapUrl: "https://www.google.com/maps/search/?api=1&query=Pink+Sisters+Adoration+Chapel+Tagaytay" },
+      { name: "Sonya’s Garden", area: "Alfonso, Cavite", kind: "Food & gardens", note: "Garden-fresh salads, pasta and bread in a charming cottage garden.", mapUrl: "https://www.google.com/maps/search/?api=1&query=Sonyas+Garden+Alfonso+Cavite" },
+      { name: "Bag of Beans", area: "Tagaytay City", kind: "Café", note: "Coffee, warm pies and a cozy garden. A perfect breakfast before heading home.", mapUrl: "https://www.google.com/maps/search/?api=1&query=Bag+of+Beans+Tagaytay" },
+    ] as Place[],
   },
 
   motif: [
-    { name: "Olive Green", hex: "#6B6B1E" },
-    { name: "Sage Green", hex: "#9CAB62" },
-    { name: "Blush Pink", hex: "#F2B5A8" },
-    { name: "Dusty Rose", hex: "#D27A72" },
-    { name: "Light Brown", hex: "#C49A72" },
-    { name: "Burgundy", hex: "#7A1F2B" },
-    { name: "Gray", hex: "#8A8A88" },
+    { name: "Blush Pink", hex: "#E89AAA" },
+    { name: "Pastel Pink", hex: "#FBB9CB" },
+    { name: "Dusty Pink / Old Rose", hex: "#C76F7F" },
   ],
 
   dressCode: {
     subtitle: "For our guests", // under the title; "" = none
-    guideImage: "/images/details/AttireGuide.png", // attire illustration under the banner; "" = none
+    guideImage: "/images/details/guestAttire.webp", // attire illustration under the banner; "" = none
     showGuide: true,
-    kind: "Semi Formal/Formal", // heading above the color circles; "" = none
+    kind: "Formal", // heading above the color circles; "" = none
     showMotif: true, // the color circles
-    intro: "You may choose any of the colors above in a semi-formal or formal attire.", // "" = none
-    showGroups: true, // the Principal Sponsors / Guests dropdowns
+    intro: "We request our guests to observe the suggested dress code and wear the colors from our chosen palette.", // "" = none
+    showGroups: true, // the dropdowns below
     groups: [
       {
-        title: "Principal Sponsors",
-        gentlemen: "Ninongs — Black suit and pants",
-        ladies: "Ninangs — Neutral color gown",
-        colors: ["#181818", "#D8C7B5", "#B9A38E"],
-        image: "",
-        hidden: false,
-      },
-      {
         title: "Guests",
-        gentlemen: "Semi formal / formal attire in our color shades",
-        ladies: "Semi formal / formal attire in our color shades",
-        colors: ["#9DA261", "#E7B0AA", "#C37A80", "#5A1D2A"],
+        gentlemen: "Long-sleeved shirts in blush pink, pastel pink, or old rose, paired with light-colored pants",
+        ladies: "Floor-length or long dresses in blush pink, pastel pink, or dusty pink",
+        colors: ["#E89AAA", "#FBB9CB", "#C76F7F"],
         note: "Please do not wear white.",
         image: "",
         hidden: false,
@@ -169,7 +197,7 @@ export const defaultWedding = {
   // label = heading on the site, ask = the "Will you be …?" text. e.g. { label: "Candle Sponsors", ask: "our candle sponsor" }
   customRoles: [] as CustomRole[],
   // the line under "The Entourage" heading: the two families' surnames
-  entourageFamilies: "Padre – Doce",
+  entourageFamilies: "", // TODO: the two families' surnames, e.g. "Rizal – Bonifacio"
   // No names in the code: every invite (and so the whole Entourage) comes from the "Invites" tab
   // of the Google Sheet, loaded through the Apps Script web app (see lib/content.ts).
   invites: [] as Invite[],
@@ -178,7 +206,7 @@ export const defaultWedding = {
     "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together.",
 
   rsvp: {
-    deadline: "December 17, 2026", // TODO: confirm RSVP deadline with the couple
+    deadline: "December 10, 2026", // TODO: confirm RSVP deadline with the couple
     // "A note on guests"
     message:
       "We can’t wait to celebrate with you! Please note that we are unable to extend invitations beyond those listed due to limited seating. Thank you for understanding!",
@@ -299,8 +327,8 @@ export const defaultWedding = {
     countText: "to go", // "48 days to go"
     todayText: "Today is the day",
     // handwritten captions on the 12 collage prints (only the polaroids — 1, 3, 5, 7, 8, 10, 12 — show one)
-    captions: ["first chapter", "", "you & me", "", "forever", "", "us, always", "", "", "♡", "", "2027"] as string[],
-    bouquet: "/decoration/orchid-calla.webp", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
+    captions: ["first chapter", "", "you & me", "", "forever", "", "us, always", "", "", "♡", "", "12.16.26"] as string[],
+    bouquet: "", // transparent image over an envelope corner; "" = none (see BOUQUETS in lib/opening.ts)
     bouquetSide: "left" as "left" | "right",
     dust: true, // floating golden specks
     colors: {} as Record<string, string>, // envelope / liner / seal colours, see lib/opening.ts ({} = original)
@@ -319,17 +347,17 @@ export const defaultWedding = {
       entourage: { m: "/images/entourage-m.webp", d: "/images/entourage-d.webp" },
       rsvp: { m: "/images/rsvp-m.webp", d: "/images/rsvp-d.webp" },
       thanks: { m: "/images/thanks-m.webp", d: "/images/thanks-d.webp" },
-      card: { d: "/images/landscape/couples%20(24).webp" },
+      card: { d: "/images/landscape/couples%20(11).webp" },
       // photos fanned out of the envelope, either side of the card (opening screen)
-      envLeft: { m: "/images/portrait/couples%20(20).webp" },
-      envRight: { m: "/images/portrait/couples%20(22).webp" },
-      envCenter: { m: "/images/portrait/couples%20(21).webp" },
+      envLeft: { m: "/images/portrait/couples%20(10).webp" },
+      envRight: { m: "/images/portrait/couples%20(12).webp" },
+      envCenter: { m: "/images/portrait/couples%20(4).webp" },
     } as Record<PhotoSlotKey, PhotoSlot>,
     // Save the Date top photo on phones: crossfades through these portrait photos (empty = use the slot above)
     savedateSlides: [
-      "/images/portrait/couples%20(15).webp",
-      "/images/portrait/couples%20(14).webp",
-      "/images/portrait/couples%20(30).webp",
+      "/images/portrait/couples%20(2).webp",
+      "/images/portrait/couples%20(6).webp",
+      "/images/portrait/couples%20(9).webp",
     ] as string[],
     gallery: [
       "/images/g1-m.webp", "/images/g2-d.webp", "/images/g3-m.webp", "/images/g4-d.webp",
@@ -342,7 +370,7 @@ export const defaultWedding = {
       { m: "/images/portrait/couples%20(11).webp", d: "/images/hero-d.webp" },
       { m: "/images/g1-m.webp", d: "/images/g2-d.webp" },
       { m: "/images/g3-m.webp", d: "/images/g4-d.webp" },
-      { m: "/images/portrait/couples%20(16).webp", d: "/images/g6-d.webp" },
+      { m: "/images/portrait/couples%20(5).webp", d: "/images/g6-d.webp" },
       { m: "/images/g7-m.webp", d: "/images/g8-d.webp" },
     ] as { m?: string; d?: string }[],
     // opening-screen collage: exactly 12 prints (positions are fixed in CSS .c1 … .c12)
@@ -353,6 +381,8 @@ export const defaultWedding = {
 export type PhotoSlot = { m?: string; d?: string };
 /** A recommended place to stay (Where to Stay section). */
 export type Hotel = { name: string; address: string; mapUrl: string; note?: string; images: string[]; hidden?: boolean };
+/** A nearby spot the couple recommends (Where to Stay → While You're Here). */
+export type Place = { name: string; area?: string; kind?: string; note?: string; mapUrl?: string; hidden?: boolean };
 /** One dropdown in the Dress Code section (Principal Sponsors, Guests, …). */
 export type DressGroup = { title: string; gentlemen: string; ladies: string; colors: string[]; note?: string; image?: string; hidden?: boolean };
 export type StoryChapter = { when: string; title: string; text: string; image: string; side?: "auto" | "left" | "right" };

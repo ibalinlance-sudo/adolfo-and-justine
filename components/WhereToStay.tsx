@@ -2,7 +2,7 @@
 import { useWedding, usePhotoSlot } from "./WeddingProvider";
 import { QR, VenueSlides } from "./Venues";
 import Photo from "./Photo";
-import type { Hotel } from "@/lib/wedding";
+import type { Hotel, Place } from "@/lib/wedding";
 
 function HotelCard({ h, i }: { h: Hotel; i: number }) {
   const images = (h.images ?? []).filter(Boolean);
@@ -34,11 +34,30 @@ function HotelCard({ h, i }: { h: Hotel; i: number }) {
   );
 }
 
+/** A nearby spot the couple recommends: a small card with what it is, the area and a map link. */
+function PlaceCard({ p, i }: { p: Place; i: number }) {
+  return (
+    <li className={`place reveal d${(i % 3) + 1}`}>
+      {p.kind && <span className="place-kind">{p.kind}</span>}
+      <h4 className="place-name">{p.name}</h4>
+      {p.area && <p className="place-area">{p.area}</p>}
+      {p.note && <p className="place-note">{p.note}</p>}
+      {p.mapUrl && (
+        <a className="place-map" href={p.mapUrl} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden><path d="M12 21s-6.5-6.2-6.5-11.2a6.5 6.5 0 0 1 13 0C18.5 14.8 12 21 12 21z" /><circle cx="12" cy="9.8" r="2.3" /></svg>
+          <span>View on map</span>
+        </a>
+      )}
+    </li>
+  );
+}
+
 export default function WhereToStay() {
   const a = useWedding().accommodation;
   const banner = usePhotoSlot("stay");
   const hotels = (a?.hotels ?? []).filter((h) => !h.hidden && h.name);
-  if (!hotels.length) return null;
+  const places = (a?.places ?? []).filter((p) => !p.hidden && p.name);
+  if (!hotels.length && !places.length) return null;
   return (
     <section id="where-to-stay" className="sec-cream">
       <div className={`dress-hero ${banner.m || banner.d ? "" : "no-photo"}`}>
@@ -55,7 +74,21 @@ export default function WhereToStay() {
         <div className={`venues stay-list ${hotels.length === 1 ? "is-single" : ""}`}>
           {hotels.map((h, i) => <HotelCard key={h.name + i} h={h} i={i} />)}
         </div>
-        {a.note && <p className="stay-foot reveal">{a.note}</p>}
+        {a.note && hotels.length > 0 && <p className="stay-foot reveal">{a.note}</p>}
+
+        {places.length > 0 && (
+          <div className="places">
+            <header className="sec-head reveal">
+              <p className="eyebrow">Recommended by the couple</p>
+              <h3 className="title places-title">{a.placesTitle || "While You’re Here"}</h3>
+              <div className="rule" />
+              {a.placesIntro && <p className="lead places-intro">{a.placesIntro}</p>}
+            </header>
+            <ul className="place-list">
+              {places.map((p, i) => <PlaceCard key={p.name + i} p={p} i={i} />)}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

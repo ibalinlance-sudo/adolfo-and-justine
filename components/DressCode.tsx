@@ -17,6 +17,10 @@ export default function DressCode() {
   const dc = wedding.dressCode;
   const groups = dc.showGroups === false ? [] : dc.groups.filter((g) => !g.hidden);
   const showMotif = dc.showMotif !== false && wedding.motif.length > 0;
+  const showGuide = dc.showGuide !== false && !!dc.guideImage;
+  // with the illustration on, the first group's details sit beside it; the rest stay in the dropdowns
+  const featured = showGuide ? groups[0] : undefined;
+  const rest = featured ? groups.slice(1) : groups;
 
   return (
     <section id="dress-code" className="sec-cream">
@@ -31,27 +35,47 @@ export default function DressCode() {
         </div>
       </div>
       <div className="section dress-body" style={{ paddingTop: 30 }}>
-        {dc.showGuide !== false && dc.guideImage && (
-          <div className="dress-figures reveal d1">
-            <img src={dc.guideImage} alt="Attire guide in the wedding colors" loading="lazy" decoding="async" />
+        <div className="narrow">
+          {dc.kind && <p className="dress-kind reveal">{dc.kind}</p>}
+          {dc.intro && <p className="dress-note reveal d1">{highlightAttire(dc.intro)}</p>}
+        </div>
+        {showGuide && (
+          <div className={`dress-guide reveal d1 ${featured ? "" : "solo"}`}>
+            {featured?.ladies && (
+              <div className="dress-who ladies">
+                <h4>Ladies</h4>
+                <p>{highlightAttire(featured.ladies)}</p>
+              </div>
+            )}
+            <div className="dress-figures">
+              <img src={dc.guideImage} alt="Attire guide in the wedding colors" loading="lazy" decoding="async" />
+            </div>
+            {featured?.gentlemen && (
+              <div className="dress-who gents">
+                <h4>Gentlemen</h4>
+                <p>{highlightAttire(featured.gentlemen)}</p>
+              </div>
+            )}
           </div>
         )}
         <div className="narrow">
-          {dc.kind && <p className="dress-kind reveal">{dc.kind}</p>}
           {showMotif && (
-            <div className="motif reveal d1">
-              {wedding.motif.map((c) => (
-                <div key={c.hex + c.name} className="motif-item">
-                  <span className="motif-dot" style={{ background: c.hex }} />
-                  <span className="motif-name">{c.name}</span>
-                </div>
-              ))}
+            <div className="dress-palette reveal d1">
+              <p className="dress-palette-label">Our Palette</p>
+              <div className="motif">
+                {wedding.motif.map((c) => (
+                  <div key={c.hex + c.name} className="motif-item">
+                    <span className="motif-dot" style={{ background: c.hex }} />
+                    <span className="motif-name">{c.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           )}
-          {dc.intro && <p className="dress-note reveal d1">{highlightAttire(dc.intro)}</p>}
-          {groups.length > 0 && (
+          {featured?.note && <p className="dress-avoid reveal d1">{featured.note}</p>}
+          {rest.length > 0 && (
             <div className="acc reveal d1">
-              {groups.map((g, i) => {
+              {rest.map((g, i) => {
                 const isOpen = open === i;
                 return (
                   <div key={g.title + i} className={`acc-item ${isOpen ? "open" : ""}`}>
