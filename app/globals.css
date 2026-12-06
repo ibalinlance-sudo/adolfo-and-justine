@@ -1094,6 +1094,10 @@ h1, h2, h3, h4, p { margin: 0; }
 .ent-hero .bg-photo { -webkit-mask: linear-gradient(180deg, #000 45%, transparent 94%); mask: linear-gradient(180deg, #000 45%, transparent 94%); }
 .ent-hero .shade { inset: 0 0 -2px; background: linear-gradient(180deg, rgba(48, 16, 24, .25) 0%, rgba(48, 16, 24, 0) 35%, rgba(110, 15, 34, .55) 62%, rgba(110, 15, 34, .9) 80%, var(--brown) 92%); }
 .entourage { padding-top: 0; margin-top: -120px; position: relative; z-index: 2; }
+#entourage { position: relative; isolation: isolate; }
+/* gold & blush embers rising over the photo and behind the names */
+.embers { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.ent-embers { z-index: 1; -webkit-mask: linear-gradient(180deg, transparent 0, #000 12%, #000 92%, transparent); mask: linear-gradient(180deg, transparent 0, #000 12%, #000 92%, transparent); }
 .ent-wrap { max-width: 880px; }
 
 /* heading: script title with the families' names in small capitals */

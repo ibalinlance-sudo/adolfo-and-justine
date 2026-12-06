@@ -5,6 +5,7 @@
 import { siteEntourage, customGroups, type Group as GroupKey } from "@/lib/entourage";
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
+import RisingEmbers from "./RisingEmbers";
 import Monogram from "./Monogram";
 
 type Col = { title?: string; names: string[] };
@@ -100,6 +101,7 @@ export default function Entourage() {
         <div className="bg-photo kenburns"><Photo name="entourage" alt="" /></div>
         <div className="shade" />
       </div>
+      <RisingEmbers className="ent-embers" />
       <div className="section entourage">
         <span className="ent-glow" aria-hidden />
         <div className="container ent-wrap">
