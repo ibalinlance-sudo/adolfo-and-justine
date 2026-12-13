@@ -57,12 +57,12 @@ export function LibraryPicker({ open, onClose, onPick, multiple, prefer = "portr
         {items.length === 0 ? (
           <p className="db-hint">No photos found in <code>public/images/{folder}</code>. Add photos there, run <code>pnpm images:webp public/images/{folder}</code>, then reload this page.</p>
         ) : (
-          <div className="db-lib-grid">
+          <div className={`db-lib-grid is-${folder}`}>
             {items.map((src) => {
               const n = picked.indexOf(src);
               return (
                 <button key={src} type="button" className={`db-lib-item ${n >= 0 ? "on" : ""} ${src === current ? "cur" : ""}`} onClick={() => choose(src)} title={nameOf(src)}>
-                  <img src={src} alt={nameOf(src)} loading="lazy" decoding="async" />
+                  <span className="db-lib-ph"><img src={src} alt={nameOf(src)} loading="lazy" decoding="async" /></span>
                   <span>{nameOf(src)}</span>
                   {n >= 0 && <b>{n + 1}</b>}
                 </button>

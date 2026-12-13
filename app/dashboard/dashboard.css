@@ -397,10 +397,16 @@
 .db-lib-tabs button.on { background: var(--db-brand); color: #fff; }
 .db-lib-tabs em { font-style: normal; opacity: .65; }
 .db-lib-actions { display: flex; gap: 6px; }
-.db-lib-grid { overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; padding: 2px; }
+/* each tile has its own photo shape (tall for portrait, wide for landscape) so the whole picture shows; the grid scrolls */
+.db-lib-grid { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); grid-auto-rows: max-content; align-content: start; gap: 10px; padding: 2px; }
+.db-lib-grid.is-landscape { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
 .db-lib-item { position: relative; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #f4efe7; cursor: pointer; text-align: left; }
-.db-lib-item img { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-.db-lib-item span { display: block; padding: 4px 6px; font-size: .72rem; color: #6b6257; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.db-lib-ph { position: relative; display: block; aspect-ratio: 2 / 3; background: linear-gradient(110deg, #efe7dc 30%, #f8f3ec 50%, #efe7dc 70%) 0 0 / 250% 100%; animation: dbLibSheen 1.5s ease-in-out infinite; }
+.is-landscape .db-lib-ph { aspect-ratio: 3 / 2; }
+.db-lib-ph img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; display: block; }
+@keyframes dbLibSheen { to { background-position: -150% 0; } }
+@media (prefers-reduced-motion: reduce) { .db-lib-ph { animation: none; } }
+.db-lib-item > span:not(.db-lib-ph) { display: block; padding: 4px 6px; font-size: .72rem; color: #6b6257; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .db-lib-item:hover { border-color: #d6cbbb; }
 .db-lib-item.cur { border-color: #d6cbbb; }
 .db-lib-item.on { border-color: var(--db-brand); }
@@ -409,7 +415,13 @@
 @media (max-width: 640px) {
   .db-lib-wrap { padding: 0; place-items: end stretch; }
   .db-lib { border-radius: 16px 16px 0 0; max-height: 92dvh; }
-  .db-lib-grid { grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .db-lib-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+  .db-lib-grid.is-landscape { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .db-lib { padding: 12px; gap: 10px; }
+  .db-lib-head { gap: 8px; }
+  .db-lib-head strong { flex: 1 0 100%; font-size: 1.1rem; }
+  .db-lib-actions { margin-left: auto; }
+  .db-lib-item > span:not(.db-lib-ph) { font-size: .66rem; padding: 3px 5px; }
 }
 
 /* ───────── love story chapters ───────── */
