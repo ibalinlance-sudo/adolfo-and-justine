@@ -2621,6 +2621,14 @@ main > section:is(.sec-ivory, .sec-cream, .invite):nth-of-type(even) {
 }
 .sec-banner.is-dark .bg-photo { -webkit-mask: linear-gradient(180deg, #000 34%, transparent 86%); mask: linear-gradient(180deg, #000 34%, transparent 86%); }
 @media (max-width: 560px) { .sec-banner { min-height: clamp(400px, 70vh, 560px); } }
+/* Snap & Share on phones: the photo keeps its own shape (2000×2549), lifted past the empty red above the heart hands,
+   and the heading starts below both faces, with the wine wash beginning only under them */
+@media (max-width: 560px) {
+  .sec-banner.snap-head { min-height: 0; padding-top: 80vw; }
+  .sec-banner.snap-head .bg-photo { top: -28vw; bottom: auto; height: 127.5vw;
+    -webkit-mask: linear-gradient(180deg, #000 68%, transparent 100%); mask: linear-gradient(180deg, #000 68%, transparent 100%); }
+  .sec-banner.snap-head .shade { background: linear-gradient(180deg, rgba(var(--fade-rgb), 0) 44%, rgba(var(--fade-rgb), .6) 64%, rgba(var(--fade-rgb), .82) 80%, rgba(var(--fade-rgb), .5) 92%, rgba(var(--fade-rgb), 0) 100%); }
+}
 
 /* Save the Date on phones: the photo melts into the paper (like the section banners) instead of ending in a band;
    a watercolor wash in the bottom corner frames the calendar card */
