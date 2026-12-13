@@ -23,8 +23,8 @@ export const defaultWedding = {
   meta: {
     title: "Adolfo & Justine · December 16, 2026 · Wedding Invitation",
     description: "Together with their families, Adolfo & Justine invite you to celebrate their wedding on Wednesday, December 16, 2026 at 3:00 PM, Casa Terrazola, Silang, Cavite. Open the invitation for the details and kindly RSVP.",
-    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (1200×630, ~60 KB) — made from public/og/LinkPreview.png
-    image: "/og/link-preview.jpg",
+    // link preview shown in Messenger, Viber, WhatsApp, iMessage… (1200×630, ~60 KB) — made from public/og/newLinkPreview.png
+    image: "/og/link-preview-v2.jpg",
   },
 
   // Background music. TikTok links can't be played directly — save the song as an mp3
