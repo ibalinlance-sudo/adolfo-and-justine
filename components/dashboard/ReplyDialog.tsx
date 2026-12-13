@@ -70,7 +70,7 @@ export function ConfirmDialog({ title, body, note, confirm, busy, err, onConfirm
   );
 }
 
-export type ReplyDraft = { name: string; attending: string; guests: number; phone: string; message: string; seats: number };
+export type ReplyDraft = { name: string; attending: string; guests: number; phone: string; message: string; companions: string; seats: number };
 
 /** Edit (or record) a reply: name, attending/declined, pax, phone, message, and the seats reserved on the guest list. */
 export function EditReplyDialog({ draft, set, isNew, hasGuest, busy, err, onSave, onClose, onDelete, onRemoveGuest }: {
@@ -108,6 +108,13 @@ export function EditReplyDialog({ draft, set, isNew, hasGuest, busy, err, onSave
             </div>
           )}
         </div>
+
+        {yes && draft.guests > 1 && (
+          <label className="db-field">
+            <span className="db-label">Coming with them <em>(names, separated by commas)</em></span>
+            <input value={draft.companions} placeholder="e.g. Maria Santos, Jose Santos" onChange={(e) => set({ ...draft, companions: e.target.value.slice(0, 1000) })} />
+          </label>
+        )}
 
         <label className="db-field">
           <span className="db-label">Phone <em>(optional)</em></span>

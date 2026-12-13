@@ -48,9 +48,16 @@ export async function POST(req: Request) {
     maxPax = entry.pax;
   }
 
+  const guests = attending === "yes" ? Math.max(1, Math.min(maxPax, Number(b.guests) || 1)) : 0;
+  // everyone coming with the guest is named: one name per extra seat
+  const companions = (Array.isArray(b.companions) ? b.companions : []).slice(0, Math.max(0, guests - 1))
+    .map((c: unknown) => clip(c, 80).trim().replace(/\s+/g, " "));
+  if (guests > 1 && (companions.length < guests - 1 || companions.some((c: string) => c.length < 2))) {
+    return bad("Please enter the names of the guests coming with you.");
+  }
+
   const res = await scriptPost("rsvp", {
-    name, attending, phone,
-    guests: attending === "yes" ? Math.max(1, Math.min(maxPax, Number(b.guests) || 1)) : 0,
+    name, attending, phone, guests, companions: companions.join(", "),
     message: clip(b.message, 1000),
     guestLink: clip(b.guestLink, 80),
     submittedAt: new Date().toISOString(),

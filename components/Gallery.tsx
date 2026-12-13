@@ -27,9 +27,10 @@ export default function Gallery() {
     <section id="gallery" className="section sec-ivory">
       <div className="container">
         <header className="sec-head reveal">
-          <p className="eyebrow">Moments</p>
-          <h2 className="title">Our <em>Story</em> in Frames</h2>
+          <p className="eyebrow">Gallery</p>
+          <h2 className="title">Love, <em>Captured</em></h2>
           <div className="rule" />
+          <p className="sec-intro">A few favorite frames from our journey to forever.</p>
         </header>
         {wedding.hashtag && (
           <div className="gal-tag reveal">

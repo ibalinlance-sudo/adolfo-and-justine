@@ -112,9 +112,10 @@ export default function Venues() {
     <section id="details" className="section sec-ivory grain">
       <div className="container">
         <header className="sec-head reveal">
-          <p className="eyebrow">The Wedding Day</p>
-          <h2 className="title">Ceremony &amp; Reception</h2>
+          <p className="eyebrow">Ceremony and Reception</p>
+          <h2 className="title">Where our new chapter begins</h2>
           <div className="rule" />
+          <p className="sec-intro">We would be delighted to have you witness our exchange of vows and join us as we celebrate this beautiful milestone.</p>
         </header>
 
         <div className={`venues ${combined ? "is-combined" : ""}`}>
@@ -126,6 +127,8 @@ export default function Venues() {
           <div className="schedule">
             <header className="sec-head reveal">
               <p className="eyebrow">Order of the Day</p>
+              <h2 className="title">A Day to Remember</h2>
+              <p className="sec-intro">Here&rsquo;s the glimpse of what we&rsquo;ve prepared for our special day.</p>
             </header>
             <ol className="tl reveal" style={{ ["--n" as string]: wedding.schedule.length }}>
               {wedding.schedule.map((s, i) => (
@@ -136,6 +139,25 @@ export default function Venues() {
                     <span className="tl-label">{s.label}</span>
                     {s.note && <span className="tl-note">{s.note}</span>}
                   </span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        )}
+
+        {(wedding.activities?.items ?? []).some((a) => a.title || a.text) && (
+          <div className="acts">
+            <header className="sec-head reveal">
+              <p className="eyebrow">While You Wait</p>
+              <h2 className="title">{wedding.activities.title}</h2>
+              {wedding.activities.intro && <p className="sec-intro">{wedding.activities.intro}</p>}
+            </header>
+            <ol className="acts-list">
+              {wedding.activities.items.filter((a) => a.title || a.text).map((a, i) => (
+                <li key={a.title + i} className={`act reveal d${Math.min(i, 3) + 1}`}>
+                  <span className="act-n" aria-hidden>{String(i + 1).padStart(2, "0")}</span>
+                  {a.title && <h3 className="act-title">{a.title}</h3>}
+                  {a.text && <p className="act-text">{a.text}</p>}
                 </li>
               ))}
             </ol>

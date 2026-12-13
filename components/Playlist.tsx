@@ -106,7 +106,7 @@ export default function Playlist() {
       <div className="container">
         <header className="sec-head reveal">
           <p className="eyebrow">Our Wedding Playlist</p>
-          <h2 className="title">Songs of <em>Us</em></h2>
+          <h2 className="title">Press <em>play!</em></h2>
           <div className="rule" />
           {wedding.playlist?.intro && <p className="pl-intro">{wedding.playlist.intro}</p>}
         </header>

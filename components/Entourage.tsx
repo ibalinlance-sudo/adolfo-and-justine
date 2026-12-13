@@ -2,7 +2,7 @@
 // The Entourage, laid out like the printed programme: paired roles face each other across the centre
 // (left side right-aligned, right side left-aligned), the sponsor and bearer trios sit side by side,
 // and singles are centred. Only Approved people are shown.
-import { siteEntourage, customGroups, type Group as GroupKey } from "@/lib/entourage";
+import { siteEntourage, customGroups, isBlankSeat, type Group as GroupKey } from "@/lib/entourage";
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
 import RisingEmbers from "./RisingEmbers";
@@ -10,8 +10,10 @@ import Monogram from "./Monogram";
 
 type Col = { title?: string; names: string[] };
 
+// a "-" in the sheet is an empty place (keeps partners side by side), shown as a blank line
+const Name = ({ n }: { n?: string }) => (!n || isBlankSeat(n) ? <span aria-hidden>&nbsp;</span> : <>{n}</>);
 const Names = ({ names }: { names: string[] }) => (
-  <ul className="ent-names">{names.map((n, i) => <li key={n + i} style={{ ["--i" as string]: i }}>{n}</li>)}</ul>
+  <ul className="ent-names">{names.map((n, i) => <li key={n + i} style={{ ["--i" as string]: i }}><Name n={n} /></li>)}</ul>
 );
 
 /** Two roles facing each other; one alone is centred. */
@@ -31,9 +33,10 @@ function Pair({ left, right }: { left?: Col; right?: Col }) {
   );
 }
 
-/** One heading over two mirrored name columns (Principal Sponsors: ninongs | ninangs). */
+/** One heading over two mirrored name columns (Principal Sponsors: ninongs | ninangs).
+ *  Partners share a row (the 3rd ninong beside the 3rd ninang), so they stay level even when a name wraps. */
 function Split({ title, left, right }: { title: string; left: string[]; right: string[] }) {
-  if (!left.length && !right.length) return null;
+  if (!left.some((n) => !isBlankSeat(n)) && !right.some((n) => !isBlankSeat(n))) return null;
   // only one side filled in (e.g. everyone entered as "Principal Sponsor"): still two columns, split evenly
   if (!left.length || !right.length) {
     const all = left.length ? left : right;
@@ -44,10 +47,14 @@ function Split({ title, left, right }: { title: string; left: string[]; right: s
   return (
     <div className="ent-row ent-split reveal">
       <h3 className="ent-role">{title}</h3>
-      <div className="ent-split-cols">
-        <div className="ent-col is-left"><Names names={left} /></div>
-        <div className="ent-col is-right"><Names names={right} /></div>
-      </div>
+      <ul className="ent-names ent-split-cols">
+        {Array.from({ length: Math.max(left.length, right.length) }, (_, i) => (
+          <li key={i} className="ent-couple" style={{ ["--i" as string]: i }}>
+            <span className="ent-col is-left"><Name n={left[i]} /></span>
+            <span className="ent-col is-right"><Name n={right[i]} /></span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }
@@ -88,6 +95,11 @@ export default function Entourage() {
   const g = siteEntourage(wedding.invites, wedding.customRoles);
   if (!Object.values(g).some((l) => l.length)) return null;
   const names = (k: GroupKey) => g[k].map((m) => m.invite.name);
+  // the honour attendants are titled from their roles: Best Man / Best Woman, Matron / Maid / Man of Honor
+  const titled = (k: GroupKey, fallback: string, alts: [RegExp, string][]) =>
+    alts.find(([re]) => g[k].length > 0 && g[k].every((m) => re.test(m.invite.role)))?.[1] ?? fallback;
+  const bestTitle = titled("bestMan", "Best Man", [[/best\s*wom[ae]n/i, "Best Woman"]]);
+  const honorTitle = titled("maidOfHonor", "Matron of Honor", [[/\bman of honou?r/i, "Man of Honor"], [/maid of honou?r/i, "Maid of Honor"]]);
 
   // bearers: Bible, Ring, Coin first (in that order), then any other bearer title
   const bearerTitles = [...new Set([...BEARER_ORDER, ...g.bearers.map((m) => m.sub ?? "Bearer")])];
@@ -109,6 +121,7 @@ export default function Entourage() {
             <Monogram className="ent-mono" />
             <h2 className="ent-heading">The Entourage</h2>
             {wedding.entourageFamilies && <p className="ent-families">{wedding.entourageFamilies}</p>}
+            {wedding.entourageIntro && <p className="ent-intro">{wedding.entourageIntro}</p>}
             <span className="ent-orn" aria-hidden>
               <svg viewBox="0 0 160 14"><path d="M6 7H62M98 7H154" /><path d="M80 2 85 7 80 12 75 7Z" /><path d="M74 7q-6-6-12-3q5 4 12 3ZM86 7q6-6 12-3q-5 4-12 3Z" /></svg>
             </span>
@@ -121,7 +134,7 @@ export default function Entourage() {
             { title: "Veil Sponsors", names: names("veilSponsors") },
             { title: "Cord Sponsors", names: names("cordSponsors") },
           ]} />
-          <Pair left={{ title: "Best Man", names: names("bestMan") }} right={{ title: "Matron of Honor", names: names("maidOfHonor") }} />
+          <Pair left={{ title: bestTitle, names: names("bestMan") }} right={{ title: honorTitle, names: names("maidOfHonor") }} />
           <Pair left={{ title: "Groomsmen", names: names("groomSquad") }} right={{ title: "Bridesmaid", names: names("brideSquad") }} />
           {chunks(bearers.filter((b) => b.names.length), 3).map((row, i) => <Trio key={`b${i}`} cols={row} />)}
           {g.flowerGirls.length > 0 && <Single col={{ title: "Flower Girls", names: names("flowerGirls") }} />}

@@ -18,6 +18,9 @@ export const openRsvp = () => window.dispatchEvent(new Event("open-rsvp"));
 export default function Rsvp() {
   const wedding = useWedding();
   const { deadline, message, maxGuests } = wedding.rsvp;
+  // "From December 10 to December 14" when the couple set an opening day, otherwise "Kindly reply by …"
+  const opens = wedding.rsvp.opens?.trim();
+  const window_ = opens ? `From ${opens} to ${deadline.replace(/,?\s*\d{4}$/, "")}` : deadline;
   const mode: RsvpMode = wedding.rsvp.mode === "search" ? "search" : "input";
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -41,8 +44,8 @@ export default function Rsvp() {
         <p className="rsvp-script">Will you join us?</p>
         <h2 className="rsvp-title">RSVP</h2>
         <div className="rsvp-deadline">
-          <span>Kindly reply by</span>
-          <strong>{deadline}</strong>
+          <span>{opens ? "Kindly reply" : "Kindly reply by"}</span>
+          <strong>{window_}</strong>
           {daysLeft !== null && daysLeft >= 0 && <small>{daysLeft === 0 ? "Today is the last day" : `${daysLeft} day${daysLeft === 1 ? "" : "s"} left to respond`}</small>}
         </div>
         <p className="rsvp-text">{message}</p>
@@ -52,7 +55,7 @@ export default function Rsvp() {
       </div>
 
       {mounted && open && createPortal(
-        <RsvpModal deadline={deadline} maxGuests={maxGuests} mode={mode} onClose={() => setOpen(false)}
+         <RsvpModal deadline={opens ? window_ : deadline} maxGuests={maxGuests} mode={mode} onClose={() => setOpen(false)}
           defaultName={findInvite(wedding, new URLSearchParams(window.location.search).get("to"))?.name ?? ""} />,
         document.body
       )}
@@ -68,6 +71,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
   const [phone, setPhone] = useState("");
   const [attending, setAttending] = useState<"yes" | "no" | "">("");
   const [guests, setGuests] = useState(1);
+  const [companions, setCompanions] = useState<string[]>([]);
   const [msg, setMsg] = useState("");
   const [err, setErr] = useState("");
   const first = useRef<HTMLInputElement>(null);
@@ -86,7 +90,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
 
   const seats = search ? picked?.pax ?? 1 : maxGuests;
   const pick = (g: GuestEntry | null) => {
-    setPicked(g); setName(g?.name ?? ""); setGuests(g?.pax ?? 1); setAttending(""); setErr("");
+    setPicked(g); setName(g?.name ?? ""); setGuests(g?.pax ?? 1); setCompanions([]); setAttending(""); setErr("");
     if (!g) setTimeout(() => first.current?.focus({ preventScroll: true }), 60);
   };
   const answer = (v: "yes" | "no") => {
@@ -104,6 +108,9 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
     if (!name.trim()) return setErr("Please enter your name.");
     if (!attending) return setErr("Please let us know if you can attend.");
     if ((attending === "yes" || phone.trim()) && !/^\+?[0-9][0-9 ()\-.]{6,19}$/.test(phone.trim())) return setErr("Please enter a valid phone number.");
+    const going = attending === "yes" ? Math.min(guests, seats) : 0;
+    const others = companions.slice(0, Math.max(0, going - 1)).map((c) => c.trim().replace(/\s+/g, " "));
+    if (going > 1 && (others.length < going - 1 || others.some((c) => c.length < 2))) return setErr(`Please enter the name${going > 2 ? "s" : ""} of the guest${going > 2 ? "s" : ""} coming with you.`);
     if (msg.trim().length < 3) return setErr("Please leave a short message for the couple.");
     setErr("");
     setStatus("sending");
@@ -111,7 +118,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
       const res = await fetch("/api/rsvp", {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: name.trim(), attending, guests: attending === "yes" ? guests : 0, phone: phone.trim(), message: msg.trim(),
+          name: name.trim(), attending, guests: going, companions: others, phone: phone.trim(), message: msg.trim(),
           guestLink: new URLSearchParams(window.location.search).get("to") ?? "",
         }),
       });
@@ -164,6 +171,16 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
           <PaxPicker max={seats} value={Math.min(guests, seats)} onChange={setGuests} />
         </div>
       )}
+      {attending === "yes" && Math.min(guests, seats) > 1 && (
+        <fieldset className="rm-field rm-companions">
+          <legend className="rm-label">Who’s coming with you? <em>(full name{Math.min(guests, seats) > 2 ? "s" : ""})</em></legend>
+          {Array.from({ length: Math.min(guests, seats) - 1 }, (_, i) => (
+            <input key={i} value={companions[i] ?? ""} maxLength={80} autoComplete="off" aria-label={`Guest ${i + 2} full name`}
+              placeholder={`Guest ${i + 2} full name`}
+              onChange={(e) => setCompanions((cur) => { const next = [...cur]; next[i] = e.target.value; return next; })} />
+          ))}
+        </fieldset>
+      )}
       <label className="rm-field">
         <span className="rm-label">Phone number {attending === "no" && <em>(optional)</em>}</span>
         <input type="tel" inputMode="tel" value={phone} onChange={(e) => setPhone(e.target.value.slice(0, 20))} autoComplete="tel" placeholder="e.g. 0917 123 4567" />
@@ -202,7 +219,7 @@ function RsvpModal({ deadline, maxGuests, mode, defaultName, onClose }: { deadli
             <header className="rm-head">
               {sealImage ? <img className="rm-head-seal" src={sealImage} alt="" /> : <Monogram />}
               <h3 id="rm-title" className="rm-title">Will you join us?</h3>
-              <p className="rm-eyebrow">Kindly reply by {deadline}</p>
+              <p className="rm-eyebrow">{/^from /i.test(deadline) ? `Kindly reply ${deadline.charAt(0).toLowerCase()}${deadline.slice(1)}` : `Kindly reply by ${deadline}`}</p>
               {search ? (
                 <ol className="rm-steps" aria-label="Steps">
                   {["Find your name", "Your answer", "Details"].map((t, i) => (

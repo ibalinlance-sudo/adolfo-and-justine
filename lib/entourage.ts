@@ -60,8 +60,9 @@ export function slotOf(role: string, custom: CustomRole[] = []): Slot | null {
   if (/\bcord\b/.test(r)) return { group: "cordSponsors" };
   const c = customRoleOf(role, custom);
   if (c) return { group: "custom", sub: c.label.trim() || c.ask.trim() };
-  if (/best\s*man/.test(r)) return { group: "bestMan" };
-  if (/(maid|matron) of honou?r/.test(r)) return { group: "maidOfHonor" };
+  // Best Woman stands with the groom, Man of Honor with the bride
+  if (/best\s*(man|wom[ae]n)/.test(r)) return { group: "bestMan" };
+  if (/(maid|matron|\bman) of honou?r/.test(r)) return { group: "maidOfHonor" };
   if (/ninang|godmother/.test(r)) return { group: "ninangs" };
   // "Principal Sponsor" without ninong/ninang goes with the ninongs (left column)
   if (/ninong|godfather|principal\s*sponsor/.test(r)) return { group: "ninongs" };
@@ -130,6 +131,9 @@ export function customGroups(members: Member[], custom: CustomRole[] = []) {
   const labels = [...new Set([...custom.map((c) => c.label.trim() || c.ask.trim()), ...members.map((m) => m.sub ?? "")])].filter(Boolean);
   return labels.map((label) => ({ label, members: members.filter((m) => m.sub === label) })).filter((g) => g.members.length);
 }
+
+/** A "-" row in the Invites sheet: an empty place that keeps partners lined up (a ninang with no ninong). */
+export const isBlankSeat = (name: string) => /^[\s\-–—]+$/.test(name) && /[\-–—]/.test(name);
 
 /** Clean up invite rows coming from the sheet or the browser. */
 export function normalizeInvites(raw: unknown): Invite[] {

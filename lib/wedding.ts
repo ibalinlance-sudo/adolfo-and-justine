@@ -29,7 +29,7 @@ export const defaultWedding = {
 
   // Background music. TikTok links can't be played directly — save the song as an mp3
   // in /public/music and set e.g. "/music/song.mp3". Source: https://vt.tiktok.com/ZSpDoaxwU/
-  music: "/audio/Kelsey%20Hart%20-%20Life%20With%20You%20(Official%20Music%20Video).mp3", // "Life With You" — Kelsey Hart; loops after the envelope opens
+  music: "/audio/7%20Hills%20Worship%20-%20Found%20A%20Love%20(Lyrics).mp3", // "Found A Love" — 7 Hills Worship; loops after the envelope opens
 
   ceremony: {
     label: "Ceremony",
@@ -39,7 +39,7 @@ export const defaultWedding = {
     time: "3:00 PM",
     image: "ceremony",
     // ceremony and reception share a venue → the site shows them as one "Ceremony & Reception" card with these photos
-    images: ["/images/details/venue-1.webp", "/images/details/venue-2.webp"] as string[],
+    images: ["/images/details/newimageforceremonyandreception.webp", "/images/details/venue-1.webp", "/images/details/venue-2.webp"] as string[],
     mapUrl: "https://www.google.com/maps/search/?api=1&query=Casa+Terrazola+Silang+Cavite",
   },
   reception: {
@@ -57,7 +57,7 @@ export const defaultWedding = {
   // thumbnail: picture shown before playing (empty = YouTube's own thumbnail)
   video: {
     url: "https://youtu.be/nH8F-T9XVC4?si=H54xaErzBrUi-nN7",
-    thumbnail: "/images/landscape/couples%20(4).webp",
+    thumbnail: "/images/landscape/coupless%20(12).webp",
     eyebrow: "A little film for you",
     title: "Save the Date",
   },
@@ -68,27 +68,41 @@ export const defaultWedding = {
     title: "Our Love Story",
     intro: "Every love story is beautiful, but ours is our favorite. Here are a few of the chapters that led us to forever.",
     chapters: [
-      { when: "Once upon a time", title: "The Day We Met", image: "/images/portrait/couples%20(1).webp",
+      { when: "Once upon a time", title: "The Day We Met", image: "/images/portrait/coupless%20(62).webp",
         text: "It began on an ordinary day that turned out to be anything but. A simple hello, a shared laugh, and a conversation that neither of us wanted to end." },
-      { when: "Not long after", title: "Our First Date", image: "/images/portrait/couples%20(6).webp",
+      { when: "Not long after", title: "Our First Date", image: "/images/portrait/coupless%20(11).webp",
         text: "Nervous smiles, good food and hours that felt like minutes. By the end of the night we both knew this was the start of something special." },
-      { when: "Through the years", title: "Growing Together", image: "/images/portrait/couples%20(8).webp",
+      { when: "Through the years", title: "Growing Together", image: "/images/portrait/coupless%20(21).webp",
         text: "Adventures and quiet days, challenges and celebrations — through every season we learned that home is wherever we are together." },
-      { when: "One unforgettable day", title: "The Question", image: "/images/portrait/couples%20(9).webp",
+      { when: "One unforgettable day", title: "The Question", image: "/images/portrait/coupless%20(2).webp",
         text: "With a full heart and a little trembling, one question was asked — and the answer was the easiest “yes” ever spoken." },
-      { when: "December 16, 2026", title: "Forever Begins", image: "/images/portrait/couples%20(11).webp",
+      { when: "December 16, 2026", title: "Forever Begins", image: "/images/portrait/coupless%20(70).webp",
         text: "Now we begin our greatest chapter yet, and we would love for you to be there as we say “I do.”" },
     ] as StoryChapter[],
   },
 
   // Order of the day (edit times in the dashboard)
   schedule: [
-    { time: "3:00 PM", label: "Wedding Ceremony", note: "Casa Terrazola" },
-    { time: "4:00 PM", label: "Photo Session" },
-    { time: "5:00 PM", label: "Cocktail Hour" },
-    { time: "6:00 PM", label: "Dinner Reception", note: "Casa Terrazola" },
-    { time: "9:00 PM", label: "End of Program" },
+    { time: "3:00 PM", label: "Guest Arrival & Registration", note: "Please register upon arrival and make yourselves comfortable." },
+    { time: "3:30 PM", label: "Entourage Line-Up", note: "Members of the wedding entourage are requested to gather and prepare for the processional." },
+    { time: "3:45 PM", label: "Wedding Processional", note: "The grand entrance of the wedding entourage, followed by the groom and bride." },
+    { time: "4:00 PM", label: "Ceremony Proper", note: "Join us as we exchange our vows and begin our forever, surrounded by the love and blessings of our cherished family and friends." },
+    { time: "5:30 PM", label: "Cocktail Hour", note: "Enjoy light snacks and delightful treats from our grazing table while exploring the activities we've prepared for you!" },
+    { time: "6:30 PM", label: "Wedding Reception", note: "Let the celebration begin! Join us for an evening filled with love, laughter, good food, and unforgettable memories." },
   ] as { time: string; label: string; note?: string }[],
+
+  // "Little Moments, Lasting Memories": activities for guests while waiting for the reception (under the Order of the Day; no items = hidden)
+  activities: {
+    title: "Little Moments, Lasting Memories",
+    intro: "While waiting for the reception, we'd love for you to take part in these little activities we've prepared especially for you!",
+    items: [
+      { title: "Love on Record", text: "Pick up the phone and leave us a sweet video message in the audio-video guestbook. We'd love to hear your wishes and advice!" },
+      { title: "Leave Your Mark", text: "Leave your personal touch by writing \"I LOVE YOU\" on our canvas. Let's create a keepsake filled with love!" },
+      { title: "Words We Will Keep", text: "Share a heartfelt message for us and complete the questions on your card. We'd love to read your thoughts!" },
+      { title: "Snap & Keep", text: "Strike a pose when our roving photoman comes around! Get your very own Polaroid-style photo souvenir." },
+      { title: "The Portrait Corner", text: "Have your professional portrait taken! Kindly wait for your assigned schedule before heading to the on-site studio." },
+    ] as { title: string; text: string }[],
+  },
 
   // Where to Stay: recommended hotels for out-of-town guests (the section hides itself when the list is empty)
   accommodation: {
@@ -198,15 +212,18 @@ export const defaultWedding = {
   customRoles: [] as CustomRole[],
   // the line under "The Entourage" heading: the two families' surnames
   entourageFamilies: "", // TODO: the two families' surnames, e.g. "Rizal – Bonifacio"
+  // a short paragraph under the heading, before the names ("" = none)
+  entourageIntro: "Every love story is made more beautiful by the people who stand beside us. We are blessed to have these wonderful individuals witness and celebrate our union.",
   // No names in the code: every invite (and so the whole Entourage) comes from the "Invites" tab
   // of the Google Sheet, loaded through the Apps Script web app (see lib/content.ts).
   invites: [] as Invite[],
 
   invitation:
-    "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together.",
+    "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together. We hope you'll be there to make our day even more special.",
 
   rsvp: {
-    deadline: "December 10, 2026", // TODO: confirm RSVP deadline with the couple
+    opens: "December 10", // first day to reply ("From December 10 to December 14"); "" = just "Kindly reply by <deadline>"
+    deadline: "December 14, 2026",
     // "A note on guests"
     message:
       "We can’t wait to celebrate with you! Please note that we are unable to extend invitations beyond those listed due to limited seating. Thank you for understanding!",
@@ -229,41 +246,41 @@ export const defaultWedding = {
 
   // "Gentle Reminders": a row of small photos, then short titled notes. Add, edit and reorder them in the dashboard (Reminders).
   reminders: {
-    title: "Gentle Reminders",
-    intro: "A few thoughtful notes to help everyone enjoy our celebration.",
+    title: "A Little Note Before the Big Day",
+    intro: "Just a few things to make our celebration extra special.",
     photos: [
-      "/images/portrait/couples%20(5).webp", "/images/portrait/couples%20(7).webp",
-      "/images/portrait/couples%20(9).webp", "/images/portrait/couples%20(12).webp",
+      "/images/portrait/coupless%20(75).webp", "/images/portrait/coupless%20(97).webp",
+      "/images/portrait/coupless%20(55).webp", "/images/portrait/coupless%20(93).webp",
     ] as string[],
     items: [
-      { title: "Arrival", text: "Please arrive at least 30 minutes early so you can find your seat and settle in before the ceremony begins. Thank you for being on time." },
-      { title: "Dress Code", text: "Kindly dress in our wedding palette — you’ll find the details in the Dress Code section above." },
-      { title: "Unplugged Ceremony", text: "Please keep your phones on silent and enjoy the moment with us. Our photographers will capture everything — kindly don’t step into the aisle or use flash." },
-      { title: "Seating", text: "Our seats are limited and reserved for the guests named on your invitation. We kindly ask that you don’t bring additional guests." },
-      { title: "Stay for the Celebration", text: "We’d love for you to stay until the newlyweds’ grand exit — the best moments are still to come." },
+      { title: "Arrival", text: "We kindly encourage you to arrive on time so you can settle in comfortably before the ceremony begins. We wouldn't want you to miss a moment of our special day!" },
+      { title: "Dress Code", text: "We would appreciate it if you could follow our prescribed dress code as indicated in the invitation. Your cooperation will help make our celebration even more beautiful and memorable." },
+      { title: "Unplugged Ceremony", text: "As we exchange our vows, we invite you to be fully present with us. Kindly keep your phones and cameras away during the ceremony. Let our official photographers capture the moments while you enjoy them with us." },
+      { title: "Seating", text: "Kindly be guided by the seating arrangements upon arrival. We have reserved seats for you, and we would appreciate it if you could occupy your designated seats." },
+      { title: "Stay for the Celebration", text: "We hope you can stay and celebrate with us through the reception! We have prepared a special time filled with food, laughter, and wonderful memories, and your presence will make it even more meaningful." },
     ] as { title: string; text: string }[],
   },
 
   thanks: {
-    title: ["Thank You,", "from the bottom of our hearts."],
+    title: ["Thank You", "From the bottom of our hearts!"],
+    // a blank line starts a new paragraph
     body:
-      "Thank you for being part of our special day and for celebrating this beautiful milestone with us. Your presence and love mean so much to us and are truly the greatest gifts we could ask for.",
+      "Thank you for being part of our journey and for sharing in our happiness. We are truly grateful for your love and support, and we cannot wait to celebrate this special day with you!\n\nSee you at the wedding!",
+    signoff: "With so much love and gratitude,",
   },
 
   gifts: {
     intro:
-      "With all that we have, we’ve been truly blessed.\nYour presence and prayers are all that we request.\nBut if you desire to give nonetheless,\na monetary gift would help us build our future together.",
-    // TODO: replace with the couple's real accounts and QR images
+      "The joy of having you with us on our special day is already a gift beyond measure. But if you desire to bless us more, a monetary gift would be sincerely appreciated.\n\nThank you for your kindness and generosity!",
     accounts: [
-      { bank: "Bank", accountName: "To follow", accountNumber: "To follow", qr: "" },
-      { bank: "GCash", accountName: "To follow", accountNumber: "To follow", qr: "" },
+      { bank: "BPI", accountName: "Adolfo Salazar", accountNumber: "8939173839", qr: "/QR/BPI.png" },
     ],
   },
 
   // Wedding playlist: a few favourite songs (YouTube links). Playing one pauses the background song; pausing or
   // stopping the playlist lets the background song carry on. The section hides itself until a valid link is added.
   playlist: {
-    intro: "A few of the songs that carried us here. Press play — the background music will wait for you.",
+    intro: "We've put together a playlist of the songs that will accompany our special day. Scan the QR code below and take a little listen before we celebrate together!",
     songs: [] as { title: string; artist: string; url: string }[],
   },
 
@@ -273,11 +290,12 @@ export const defaultWedding = {
   snap: {
     eyebrow: "Snap & Share",
     title: "Capture the Moments",
-    intro: "Scan to open our invitation, share it with family and friends, and send us the photos you take on our day.",
+    intro: "Every moment is worth remembering! Capture the little moments, the big smiles, and everything in between. Share your captured memories with us using our official wedding hashtag.",
     albumUrl: "",
-    scan: true, // QR code + "Save QR"
-    share: true, // share buttons, copy link, hashtag
+    scan: false, // QR code of the invitation + "Save QR"
+    share: false, // share buttons, copy link, hashtag (the hashtag moves to the upload part when this is off)
     uploads: true, // guests send their photos
+    uploadQr: "/QR/scan-and-share.png", // optional image shown in the upload part (e.g. "/QR/scan-and-share.png")
   },
 
   // "Shared Moments": photos guests sent from Snap & Share, shown on the site (dashboard → Snap & Share).
@@ -311,7 +329,7 @@ export const defaultWedding = {
 
   // Opening screen (the envelope). Dashboard → Opening. Names, date, time and venue come from the other tabs.
   opening: {
-    eyebrow: "Together with their families",
+    eyebrow: "With hearts full of love and gratitude",
     hint: "Tap the seal to open",
     invited: "You are invited",
     to: "to the wedding of",
@@ -342,22 +360,22 @@ export const defaultWedding = {
       savedate: { m: "/images/savedate-m.webp", d: "/images/savedate-d.webp" },
       ceremony: { d: "/images/ceremony-d.webp" },
       reception: { d: "/images/reception-d.webp" },
-      stay: { m: "/images/portrait/couples%20(3).webp", d: "/images/landscape/couples%20(3).webp" },
+      stay: { m: "/images/portrait/coupless%20(92).webp", d: "/images/landscape/coupless%20(14).webp" },
       dresscode: { m: "/images/dresscode-m.webp", d: "/images/dresscode-d.webp" },
       entourage: { m: "/images/entourage-m.webp", d: "/images/entourage-d.webp" },
       rsvp: { m: "/images/rsvp-m.webp", d: "/images/rsvp-d.webp" },
       thanks: { m: "/images/thanks-m.webp", d: "/images/thanks-d.webp" },
-      card: { d: "/images/landscape/couples%20(11).webp" },
+      card: { d: "/images/landscape/coupless%20(6).webp" },
       // photos fanned out of the envelope, either side of the card (opening screen)
-      envLeft: { m: "/images/portrait/couples%20(10).webp" },
-      envRight: { m: "/images/portrait/couples%20(12).webp" },
-      envCenter: { m: "/images/portrait/couples%20(4).webp" },
+      envLeft: { m: "/images/portrait/coupless%20(31).webp" },
+      envRight: { m: "/images/portrait/coupless%20(44).webp" },
+      envCenter: { m: "/images/portrait/coupless%20(21).webp" },
     } as Record<PhotoSlotKey, PhotoSlot>,
     // Save the Date top photo on phones: crossfades through these portrait photos (empty = use the slot above)
     savedateSlides: [
-      "/images/portrait/couples%20(2).webp",
-      "/images/portrait/couples%20(6).webp",
-      "/images/portrait/couples%20(9).webp",
+      "/images/portrait/coupless%20(1).webp",
+      "/images/portrait/coupless%20(63).webp",
+      "/images/portrait/coupless%20(78).webp",
     ] as string[],
     gallery: [
       "/images/g1-m.webp", "/images/g2-d.webp", "/images/g3-m.webp", "/images/g4-d.webp",
@@ -367,10 +385,10 @@ export const defaultWedding = {
     // hero background slideshow (crossfades in a loop); phone = portrait, computer = landscape.
     // Photos used in Save the Date are skipped automatically (components/Hero.tsx).
     heroSlides: [
-      { m: "/images/portrait/couples%20(11).webp", d: "/images/hero-d.webp" },
+      { m: "/images/portrait/coupless%20(20).webp", d: "/images/hero-d.webp" },
       { m: "/images/g1-m.webp", d: "/images/g2-d.webp" },
       { m: "/images/g3-m.webp", d: "/images/g4-d.webp" },
-      { m: "/images/portrait/couples%20(5).webp", d: "/images/g6-d.webp" },
+      { m: "/images/portrait/coupless%20(13).webp", d: "/images/g6-d.webp" },
       { m: "/images/g7-m.webp", d: "/images/g8-d.webp" },
     ] as { m?: string; d?: string }[],
     // opening-screen collage: exactly 12 prints (positions are fixed in CSS .c1 … .c12)

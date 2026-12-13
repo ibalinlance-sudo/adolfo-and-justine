@@ -99,7 +99,7 @@ export default function Hero() {
       <div className="shade" />
 
       <div className="hero-inner">
-        <p className="hero-eyebrow">We&rsquo;re getting married!</p>
+        <p className="hero-eyebrow">We are getting married!</p>
         <h1><CoupleName /></h1>
 
         <p className="hero-date">{weekdayOf(wedding)}, {wedding.dateLabel}</p>

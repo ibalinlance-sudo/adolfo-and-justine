@@ -60,11 +60,11 @@ export default function SaveTheDate() {
           <p className="sd-sub">for the wedding of {wedding.groom} &amp; {wedding.bride}</p>
 
           <div className="sd-date" aria-label={`${weekdayOf(wedding)}, ${MONTHS[month]} ${day}, ${year}`}>
-            <span className="sd-month">{MONTHS[month]}</span>
+            <span className="sd-month">{year}</span>
             <div className="sd-row">
               <span className="sd-side">{weekdayOf(wedding)}</span>
               <span className="sd-day">{day}</span>
-              <span className="sd-side">{year}</span>
+              <span className="sd-side">{MONTHS[month]}</span>
             </div>
             <span className="sd-time">at {wedding.ceremony.time}</span>
           </div>

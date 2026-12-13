@@ -7,10 +7,12 @@ import path from 'path';
 
 // Finds "couples (n)" in the folder with any of these extensions.
 const EXTS = ['jpg', 'jpeg', 'png', 'webp'];
+// Accepts "couples (n)" or "coupless (n)", extension in any case (.jpg / .JPG).
 const find = (dir, n) => {
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir) : [];
   for (const ext of EXTS) {
-    const file = `${dir}/couples (${n}).${ext}`;
-    if (fs.existsSync(file)) return file;
+    const hit = files.find((f) => new RegExp(`^coupless? \\(${n}\\)\\.${ext}$`, 'i').test(f));
+    if (hit) return `${dir}/${hit}`;
   }
   console.error(`Missing photo: ${dir}/couples (${n}).{${EXTS.join(',')}}`);
   process.exit(1);
@@ -20,20 +22,20 @@ const D = (n) => find('public/images/landscape', n);
 
 // name -> { m: mobile (portrait) source, d: desktop (landscape) source }
 const MAP = {
-  loader:    { d: D(1) },
-  hero:      { m: M(1), d: D(2) },
-  savedate:  { m: M(2), d: D(3) },
-  ceremony:  { d: D(4) },
-  reception: { d: D(5) },
-  dresscode: { m: M(3), d: D(6) },
-  entourage: { m: M(4), d: D(7) },
-  polaroid:  { m: M(5) },
-  rsvp:      { m: M(6), d: D(8) },
-  thanks:    { m: M(7), d: D(9) },
+  loader:    { d: D(9) },
+  hero:      { m: M(74), d: D(8) },
+  savedate:  { m: M(6), d: D(5) },
+  ceremony:  { d: D(2) },
+  reception: { d: D(11) },
+  dresscode: { m: M(79), d: D(4) },   // full-length: shows what they wear
+  entourage: { m: M(14), d: D(3) },
+  polaroid:  { m: M(29) },
+  rsvp:      { m: M(95), d: D(7) },
+  thanks:    { m: M(72), d: D(13) },
   // gallery
-  g1: { m: M(8) }, g2: { d: D(10) }, g3: { m: M(9) }, g4: { d: D(11) },
-  g5: { m: M(10) }, g6: { d: D(1) }, g7: { m: M(11) }, g8: { d: D(3) },
-  g9: { m: M(12) }, g10: { d: D(5) }, g11: { m: M(2) }, g12: { d: D(7) },
+  g1: { m: M(18) }, g2: { d: D(12) }, g3: { m: M(26) }, g4: { d: D(10) },
+  g5: { m: M(39) }, g6: { d: D(14) }, g7: { m: M(60) }, g8: { d: D(1) },
+  g9: { m: M(33) }, g10: { d: D(9) }, g11: { m: M(49) }, g12: { d: D(6) },
 };
 
 const out = 'public/images';
@@ -49,7 +51,7 @@ for (const [name, src] of Object.entries(MAP)) {
 }
 
 // Small prints for the opening-screen collage (c1..c12)
-const THUMBS = [M(8), D(10), M(9), D(11), M(10), D(4), M(11), M(12), D(6), M(3), D(9), M(5)];
+const THUMBS = [M(3), D(1), M(21), D(10), M(25), D(14), M(36), M(57), D(12), M(76), D(13), M(107)];
 for (const [i, file] of THUMBS.entries()) {
   const dest = path.join(out, `c${i + 1}.webp`);
   await sharp(file).rotate().resize({ width: 520, withoutEnlargement: true }).webp({ quality: 70 }).toFile(dest);

@@ -16,10 +16,12 @@ export default function ThankYou() {
           <span className="thanks-script">{line1.replace(/,\s*$/, "")}</span>
           {line2 && <span className="thanks-sub">{line2}</span>}
         </h2>
-        <p className="thanks-body reveal d2">{wedding.thanks.body}</p>
+        <div className="thanks-body reveal d2">
+          {wedding.thanks.body.split(/\n\s*\n/).map((p, i) => <p key={i}>{p}</p>)}
+        </div>
         <div className="thanks-sign reveal d3">
-          <span className="thanks-with">With all our love,</span>
-          <span className="thanks-names">{wedding.groom} &amp; {wedding.bride}</span>
+          <span className="thanks-with">{wedding.thanks.signoff || "With all our love,"}</span>
+          <span className="thanks-names">{wedding.groom} and {wedding.bride}</span>
           <span className="thanks-seal"><Monogram /></span>
         </div>
       </div>

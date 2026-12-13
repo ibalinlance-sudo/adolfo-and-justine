@@ -201,6 +201,12 @@ export default function SnapShare() {
           {showUpload && (
             <div className="snap-col">
               <ColHead n={num("upload")} title="Upload" sub="Send us the photos you take" />
+              {snap?.uploadQr && <img className="snap-upload-qr" src={snap.uploadQr} alt="Scan and share: QR code for sending us your photos" loading="lazy" />}
+              {!showShare && wedding.hashtag && (
+                <button type="button" className="snap-tag" onClick={async () => (await copyText(wedding.hashtag)) && toast.show("Hashtag copied")}>
+                  <span>{wedding.hashtag}</span> <IconCopy width={13} height={13} />
+                </button>
+              )}
               <input className="snap-name" value={guest} onChange={(e) => setGuest(e.target.value)} maxLength={60} placeholder="Your name (optional)" autoComplete="name" aria-label="Your name (optional)" />
               <button type="button" className="snap-drop" disabled={busy} onClick={() => input.current?.click()}
                 onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); if (!busy) onFiles(Array.from(e.dataTransfer.files)); }}>

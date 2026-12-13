@@ -173,7 +173,6 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
         <header className="intro-head">
           {o.eyebrow && <p className="intro-eyebrow">{o.eyebrow}</p>}
           <h1 className="intro-names"><CoupleName /></h1>
-          <p className="intro-date">{weekday} <i /> {wedding.dateLabel}</p>
         </header>
 
         <button ref={envRef} className={`env ${sidePhotos.some(([side]) => side === "c") ? "env-3" : ""}`} onClick={onOpen} aria-label="Open the invitation">
@@ -185,7 +184,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
             <span className="env-card">
               {/* full-width photo, monogram medallion pressed over its lower edge */}
               <span className="card-photo">
-                <img src={cardPhoto} alt="" />
+                <span className="ph"><FadeImg key={cardPhoto} src={cardPhoto} priority /></span>
                 <span className="card-medal"><Monogram /></span>
               </span>
               <span className="card-body">
@@ -193,9 +192,9 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
                 {o.to && <span className="card-to">{o.to}</span>}
                 <span className="card-names">{wedding.groom} <i>&amp;</i> {wedding.bride}</span>
                 <span className="card-when">
-                  <span>{weekday.slice(0, 3)}</span>
-                  <b>{Number(wedding.dateISO.slice(8, 10))}</b>
-                  <span>{wedding.dateLabel.split(" ")[0].slice(0, 3)} {wedding.dateISO.slice(0, 4)}</span>
+                  <span>{weekday}</span>
+                  <b>{Number(wedding.dateISO.slice(8, 10))}<small>{wedding.dateISO.slice(0, 4)}</small></b>
+                  <span>{wedding.dateLabel.split(" ")[0]}</span>
                 </span>
                 {o.showTime !== false && wedding.ceremony.time && <span className="card-time">at {wedding.ceremony.time}</span>}
                 {o.showVenue !== false && wedding.ceremony.name && (
@@ -227,7 +226,7 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
           {sidePhotos.length > 0 && (
             <span className="env-pics" aria-hidden>
               {sidePhotos.map(([side, src]) => (
-                <span key={side} className={`env-pic env-pic-${side}`}><img src={src} alt="" decoding="async" /></span>
+                <span key={side} className={`env-pic env-pic-${side}`}><span><FadeImg key={src} src={src} priority /></span></span>
               ))}
             </span>
           )}
@@ -249,8 +248,8 @@ export default function IntroScene({ stage, onOpen, onView }: { stage: Stage; gu
           )}
 
           <span className="env-seal">
-            <span className="seal-half seal-l"><SealBody id="l" p={pal} src={wedding.sealImage} /></span>
-            <span className="seal-half seal-r"><SealBody id="r" p={pal} src={wedding.sealImage} /></span>
+            {/* one whole seal: it lifts off in one piece when the envelope opens (never shows a crack) */}
+            <span className="seal-half seal-whole"><SealBody id="w" p={pal} src={wedding.sealImage} /></span>
           </span>
         </button>
 
@@ -506,4 +505,13 @@ function WaxSeal({ id, p }: P & { id: string }) {
       <ellipse cx="40" cy="30" rx="16" ry="7" fill="#fff" fillOpacity=".16" transform="rotate(-30 40 30)" />
     </svg>
   );
+}
+
+/** Fades in once loaded; a photo that fails stays hidden over its paper placeholder instead of a broken-image icon. */
+function FadeImg({ src, priority }: { src?: string; priority?: boolean }) {
+  const [state, setState] = useState<"wait" | "in" | "bad">("wait");
+  const ref = useCallback((img: HTMLImageElement | null) => { if (img?.complete) setState(img.naturalWidth ? "in" : "bad"); }, []);
+  if (!src || state === "bad") return null;
+  return <img ref={ref} src={src} alt="" decoding="async" fetchPriority={priority ? "high" : undefined}
+    className={state === "in" ? "is-in" : undefined} onLoad={() => setState("in")} onError={() => setState("bad")} />;
 }

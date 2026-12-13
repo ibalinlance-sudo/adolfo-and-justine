@@ -47,6 +47,7 @@ export default function Reminders() {
           </div>
         )}
         <header className="gr-head reveal">
+          <p className="eyebrow gr-eyebrow">Reminders</p>
           <h2 className="gr-title">{r.title || "Gentle Reminders"}</h2>
           {r.intro && <p className="gr-intro">{r.intro}</p>}
         </header>

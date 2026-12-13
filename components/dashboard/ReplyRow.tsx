@@ -5,7 +5,7 @@ import { Icon } from "./icons";
 import { clampPax } from "./GuestList";
 import { ConfirmDialog, EditGuestDialog, EditReplyDialog, type ReplyDraft } from "./ReplyDialog";
 
-export type Row = { row?: number; submittedAt: string; name: string; attending: string; guests: number; phone?: string; message: string; guestLink: string };
+export type Row = { row?: number; submittedAt: string; name: string; attending: string; guests: number; phone?: string; message: string; guestLink: string; companions?: string };
 /** One line of the table: a reply from the sheet, or (search mode) a guest-list name that hasn't replied. */
 export type Line = Row & { pax?: number; waiting?: boolean; viaInvite?: boolean; entourage?: boolean };
 
@@ -35,7 +35,7 @@ export default function ReplyRow({ l, n, table, onTable, hidden, onToggleHidden,
   const close = () => { setEdit(null); setGEdit(null); setAsk(null); setErr(""); };
   const start = () => {
     setErr(""); setGEdit(null);
-    setEdit({ name: l.name, attending: attending === "no" ? "no" : "yes", guests: Math.max(1, l.guests || l.pax || 1), phone: l.phone ?? "", message: l.message ?? "", seats: guest?.pax ?? 1 });
+    setEdit({ name: l.name, attending: attending === "no" ? "no" : "yes", guests: Math.max(1, l.guests || l.pax || 1), phone: l.phone ?? "", message: l.message ?? "", companions: l.companions ?? "", seats: guest?.pax ?? 1 });
   };
   const saveGuest = () => {
     if (!gEdit || !guest) return;
@@ -63,6 +63,7 @@ export default function ReplyRow({ l, n, table, onTable, hidden, onToggleHidden,
       onSaved(l, {
         row: data.row ?? l.row, submittedAt: data.submittedAt ?? l.submittedAt, guestLink: l.guestLink,
         name: edit.name.trim(), attending: edit.attending, guests: edit.attending === "yes" ? edit.guests : 0, phone: edit.phone.trim(), message: edit.message.trim(),
+        companions: edit.attending === "yes" ? edit.companions.trim() : "",
       });
       close();
     } catch (e) { setErr(e instanceof Error ? e.message : "Save failed"); }
@@ -110,6 +111,9 @@ export default function ReplyRow({ l, n, table, onTable, hidden, onToggleHidden,
         <span className="db-rs-nm">{l.name || <em>(no name)</em>}</span>
         {l.entourage ? <span className="db-rs-tag db-rs-tag-ent" title="Entourage: answers through their personal invite link">entourage</span>
           : (l.guestLink || l.viaInvite) && <span className="db-rs-tag" title={l.viaInvite ? "Answered their personal invite" : undefined}>invite</span>}
+        {attending === "yes" && !!l.companions?.trim() && (
+          <small className="db-rs-with" title="Guests coming with them">with {l.companions}</small>
+        )}
         {!!l.message?.trim() && (
           <>
             <button type="button" className={`db-rs-msgbtn ${showMsg ? "on" : ""} ${hidden ? "is-off" : ""}`} onClick={() => setShowMsg(!showMsg)} aria-expanded={showMsg}

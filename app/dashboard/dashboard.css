@@ -495,6 +495,7 @@
 .db-rs-name { font-weight: 600; color: var(--db-ink); max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
 .db-rs tr.is-waiting .db-rs-name { font-weight: 500; }
 .db-rs-tag { margin-left: 6px; padding: 0 5px; border-radius: 4px; background: #f3eee6; color: var(--db-soft); font-size: 10px; font-weight: 500; text-transform: uppercase; letter-spacing: .04em; }
+.db-rs-with { display: block; margin-top: 2px; color: var(--db-soft); font-size: 12px; line-height: 1.35; }
 .db-rs-pill { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 600; }
 .db-rs-yes { background: #e6f4ea; color: #1f6b3a; }
 .db-rs-no { background: #fbe9e9; color: #9b2c2c; }

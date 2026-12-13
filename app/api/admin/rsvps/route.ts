@@ -27,6 +27,7 @@ export async function POST(req: Request) {
     row: row >= 2 ? row : 0, expectName: clip(b?.expectName, 120), name, attending, phone,
     guests: attending === "yes" ? Math.max(1, Math.min(20, Number(b?.guests) || 1)) : 0,
     message: clip(b?.message, 1000),
+    companions: attending === "yes" ? clip(b?.companions, 1000) : "",
   });
   if (!res.ok) {
     const old = /unknown action/i.test(String(res.error));
