@@ -1,7 +1,6 @@
 "use client";
 import { useWedding } from "./WeddingProvider";
 import Photo from "./Photo";
-import Monogram from "./Monogram";
 
 export default function ThankYou() {
   const wedding = useWedding();
@@ -22,7 +21,6 @@ export default function ThankYou() {
         <div className="thanks-sign reveal d3">
           <span className="thanks-with">{wedding.thanks.signoff || "With all our love,"}</span>
           <span className="thanks-names">{wedding.groom} and {wedding.bride}</span>
-          <span className="thanks-seal"><Monogram /></span>
         </div>
       </div>
     </section>

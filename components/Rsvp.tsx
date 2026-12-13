@@ -20,7 +20,8 @@ export default function Rsvp() {
   const { deadline, message, maxGuests } = wedding.rsvp;
   // "From December 10 to December 14" when the couple set an opening day, otherwise "Kindly reply by …"
   const opens = wedding.rsvp.opens?.trim();
-  const window_ = opens ? `From ${opens} to ${deadline.replace(/,?\s*\d{4}$/, "")}` : deadline;
+  const day = deadline.replace(/,?\s*\d{4}$/, ""); // "December 14, 2026" → "December 14" (the year still counts the days left)
+  const window_ = opens ? `From ${opens} to ${day}` : day;
   const mode: RsvpMode = wedding.rsvp.mode === "search" ? "search" : "input";
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
@@ -55,7 +56,7 @@ export default function Rsvp() {
       </div>
 
       {mounted && open && createPortal(
-         <RsvpModal deadline={opens ? window_ : deadline} maxGuests={maxGuests} mode={mode} onClose={() => setOpen(false)}
+         <RsvpModal deadline={window_} maxGuests={maxGuests} mode={mode} onClose={() => setOpen(false)}
           defaultName={findInvite(wedding, new URLSearchParams(window.location.search).get("to"))?.name ?? ""} />,
         document.body
       )}

@@ -222,7 +222,7 @@ export const defaultWedding = {
     "We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together. We hope you'll be there to make our day even more special.",
 
   rsvp: {
-    opens: "December 10", // first day to reply ("From December 10 to December 14"); "" = just "Kindly reply by <deadline>"
+    opens: "", // first day to reply ("From December 10 to December 14"); "" = just "Kindly reply by <deadline>"
     deadline: "December 14, 2026",
     // "A note on guests"
     message:
@@ -367,6 +367,7 @@ export const defaultWedding = {
       // section banners: the photo at the top of the section, fading into the paper (components/SectionBanner.tsx)
       venues: { m: "/images/gallery/IMG_5802.webp", d: "/images/gallery/IMG_5802.webp" },
       schedule: { m: "/images/gallery/IMG_5622.webp", d: "/images/gallery/IMG_5622.webp" },
+      activities: { m: "/images/gallery/IMG_5611.webp", d: "/images/gallery/IMG_5611.webp" },
       gifts: { m: "/images/gallery/IMG_5383.webp", d: "/images/gallery/IMG_5383.webp" },
       gallery: { m: "/images/gallery/IMG_5864.webp", d: "/images/gallery/IMG_5864.webp" },
       playlist: { m: "/images/gallery/IMG_5570.webp", d: "/images/gallery/IMG_5570.webp" },
@@ -432,6 +433,7 @@ export const photoSlotInfo = {
   thanks: "Thank You background",
   venues: "Ceremony and Reception banner",
   schedule: "Order of the Day banner",
+  activities: "While You Wait (activities) banner",
   gifts: "Gifts banner",
   gallery: "Gallery banner",
   playlist: "Playlist banner",

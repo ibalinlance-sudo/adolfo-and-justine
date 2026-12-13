@@ -89,7 +89,6 @@ export default function Gifts() {
           })}
         </div>
 
-        <p className="gifts-note reveal"><span aria-hidden /> Your presence is the greatest gift of all. <span aria-hidden /></p>
       </div>
       {toast.node}
     </section>

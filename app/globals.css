@@ -2438,6 +2438,73 @@ main > section:is(.sec-ivory, .sec-cream, .invite):nth-of-type(even) {
 }
 @media (max-width: 560px) { main > section:is(.sec-ivory, .sec-cream, .invite) { --corner: clamp(96px, 30vw, 150px); } }
 
+/* each section gets its own arrangement of watercolor pieces (components/SectionDecor.tsx, art from scripts/make-decor.mjs):
+   an edge along the bottom, blooms in the corners, or both. They sit in a .decor layer behind the content and sway like a slow wave. */
+main > section {
+  --strip-room: clamp(40px, 11vw, 160px);          /* extra space under the content so the bottom wash sits below it */
+}
+/* (by id, so the generic corner washes above never show, not even before the page script runs) */
+main > :is(#letter, #love-story, #reminders, #invitation, #playlist, #details, #dress-code, #gallery, #where-to-stay, #gifts, #entourage) {
+  position: relative; isolation: isolate; background: var(--glints), var(--ivory);
+}
+main > #invitation { background: radial-gradient(ellipse 70% 60% at 50% 45%, #fff 0%, var(--ivory) 100%); }
+.decor { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; animation: decorIn 1.2s ease both; }
+@keyframes decorIn { from { opacity: 0; } }
+.decor img {
+  position: absolute; display: block; height: auto; max-width: none;
+  will-change: transform; animation: decorWave 9s ease-in-out infinite alternate;
+}
+/* corners overhang the edges a little so the sway never uncovers a sliver of paper; each sways from its own corner */
+.decor-md { width: clamp(150px, 34vw, 440px); }
+.decor-sm { width: clamp(130px, 26vw, 340px); }
+.decor-tall { width: clamp(118px, 30vw, 430px); }
+@media (max-width: 560px) { .decor-tall { width: clamp(96px, 30vw, 150px); } }
+.decor-tl { top: -14px; left: -14px; transform-origin: 0 0; }
+.decor-tr { top: -14px; right: -14px; transform-origin: 100% 0; }
+.decor-bl { bottom: -14px; left: -14px; transform-origin: 0 100%; }
+.decor-br { bottom: -14px; right: -14px; transform-origin: 100% 100%; }
+.decor-tr, .decor-bl { animation-direction: alternate-reverse; }
+/* bottom edges: wider than the page, rolling side to side and swelling like a slow tide */
+.decor-bottom { left: 50%; bottom: -12px; width: max(108%, 720px); translate: -50% 0; transform-origin: 50% 100%; animation-name: decorTide; animation-duration: 8s; }
+.decor-bottom.decor-full { width: 108%; }
+.decor img:nth-child(2) { animation-duration: 11s; animation-delay: -3s; }
+.decor img:nth-child(3) { animation-duration: 10s; animation-delay: -6s; }
+.decor img:nth-child(4) { animation-duration: 12s; animation-delay: -2s; }
+@keyframes decorWave {
+  0% { transform: skewX(-1.6deg) skewY(.8deg) scale(1); }
+  100% { transform: skewX(1.6deg) skewY(-.8deg) scale(1.045); }
+}
+@keyframes decorTide {
+  0% { transform: translateX(-1.8%) skewX(-1.2deg) scaleY(.95); }
+  100% { transform: translateX(1.8%) skewX(1.2deg) scaleY(1.06); }
+}
+/* Ceremony & Reception: a watercolor edge behind the bottom of the venue card; it runs on under the Order of the Day photo,
+   so there is no strip of plain paper between the wash and the photo */
+main > #details { overflow-x: clip; }
+.venues { position: relative; isolation: isolate; }
+.venues::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; width: 108vw; translate: -50% 0; transform-origin: 50% 100%;
+  bottom: calc(-1 * clamp(110px, 16vw, 180px)); height: clamp(190px, 34vw, 400px);
+  background: url("/decoration/sections/sweep.webp") center bottom / 100% auto no-repeat;
+  animation: decorTide 8s ease-in-out infinite alternate;
+}
+/* Order of the Day: a watercolor edge under the timeline, filling the gap before the activities (adds no space) */
+.schedule { position: relative; isolation: isolate; }
+.schedule::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; width: 108vw; translate: -50% 0; transform-origin: 50% 100%;
+  bottom: calc(-1 * clamp(56px, 8vw, 84px)); height: clamp(100px, 18vw, 240px);
+  background: url("/decoration/sections/rise-right.webp") center bottom / 100% auto no-repeat;
+  animation: decorTide 10s ease-in-out -4s infinite alternate;
+}
+@media (prefers-reduced-motion: reduce) { .decor img, .venues::after, .schedule::after { animation: none; } }
+/* room under the content for the bottom washes */
+main > :is(#letter, #love-story, #playlist, #gallery) { padding-bottom: calc(clamp(80px, 12vw, 140px) + var(--strip-room)); }
+main > #invitation { padding-bottom: calc(clamp(72px, 12vw, 130px) + var(--strip-room)); }
+main > :is(#dress-code, #where-to-stay) { padding-bottom: var(--strip-room); }
+main > #gifts { padding-bottom: calc(clamp(80px, 12vw, 140px) + var(--strip-room) * .5); }
+
 /* the couple's calligraphy name, in gold foil */
 .couple-name {
   display: block; margin: 0 auto; width: min(92vw, 760px); aspect-ratio: 1400 / 365;
@@ -2586,6 +2653,7 @@ main > section:is(.sec-ivory, .sec-cream, .invite):nth-of-type(even) {
 /* "Little Moments, Lasting Memories": numbered activity cards under the Order of the Day */
 .acts { max-width: 1040px; margin: clamp(56px, 8vw, 84px) auto 0; }
 .acts .sec-head { margin-bottom: clamp(18px, 3vw, 28px); }
+.acts > .sec-banner { margin-bottom: clamp(18px, 3vw, 28px); }
 .acts-list { list-style: none; margin: 0 auto; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(12px, 2vw, 18px); max-width: 980px; }
 .act { position: relative; padding: 26px 20px 22px; text-align: center; background: #fffaf7; border: 1px solid rgba(201, 162, 74, .45); border-radius: 4px; box-shadow: 0 10px 24px -18px rgba(110, 15, 34, .45); }
 .act::before { content: ""; position: absolute; inset: 5px; border: 1px solid rgba(201, 162, 74, .22); border-radius: 2px; pointer-events: none; }

@@ -148,11 +148,11 @@ export default function Venues() {
 
         {(wedding.activities?.items ?? []).some((a) => a.title || a.text) && (
           <div className="acts">
-            <header className="sec-head reveal">
+            <SectionBanner slot="activities">
               <p className="eyebrow">While You Wait</p>
               <h2 className="title">{wedding.activities.title}</h2>
               {wedding.activities.intro && <p className="sec-intro">{wedding.activities.intro}</p>}
-            </header>
+            </SectionBanner>
             <ol className="acts-list">
               {wedding.activities.items.filter((a) => a.title || a.text).map((a, i) => (
                 <li key={a.title + i} className={`act reveal d${Math.min(i, 3) + 1}`}>
