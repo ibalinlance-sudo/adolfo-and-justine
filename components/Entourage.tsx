@@ -108,24 +108,24 @@ export default function Entourage() {
   const chunks = <T,>(a: T[], n: number) => Array.from({ length: Math.ceil(a.length / n) }, (_, i) => a.slice(i * n, i * n + n));
 
   return (
-    <section id="entourage" className="sec-dark">
+    <section id="entourage" className="sec-ivory">
+      {/* the photo melts into the paper, with the heading over the faded part (the Dress Code look) */}
       <div className="ent-hero">
         <div className="bg-photo kenburns"><Photo name="entourage" alt="" /></div>
         <div className="shade" />
+        <header className="ent-head reveal">
+          <Monogram className="ent-mono" />
+          <h2 className="ent-heading">The Entourage</h2>
+          {wedding.entourageFamilies && <p className="ent-families">{wedding.entourageFamilies}</p>}
+          {wedding.entourageIntro && <p className="ent-intro">{wedding.entourageIntro}</p>}
+          <span className="ent-orn" aria-hidden>
+            <svg viewBox="0 0 160 14"><path d="M6 7H62M98 7H154" /><path d="M80 2 85 7 80 12 75 7Z" /><path d="M74 7q-6-6-12-3q5 4 12 3ZM86 7q6-6 12-3q-5 4-12 3Z" /></svg>
+          </span>
+        </header>
       </div>
       <RisingEmbers className="ent-embers" />
       <div className="section entourage">
-        <span className="ent-glow" aria-hidden />
         <div className="container ent-wrap">
-          <header className="ent-head reveal">
-            <Monogram className="ent-mono" />
-            <h2 className="ent-heading">The Entourage</h2>
-            {wedding.entourageFamilies && <p className="ent-families">{wedding.entourageFamilies}</p>}
-            {wedding.entourageIntro && <p className="ent-intro">{wedding.entourageIntro}</p>}
-            <span className="ent-orn" aria-hidden>
-              <svg viewBox="0 0 160 14"><path d="M6 7H62M98 7H154" /><path d="M80 2 85 7 80 12 75 7Z" /><path d="M74 7q-6-6-12-3q5 4 12 3ZM86 7q6-6 12-3q-5 4-12 3Z" /></svg>
-            </span>
-          </header>
 
           <Pair left={{ title: "Parents of the Groom", names: names("parentsGroom") }} right={{ title: "Parents of the Bride", names: names("parentsBride") }} />
           <Split title="Principal Sponsors" left={names("ninongs")} right={names("ninangs")} />

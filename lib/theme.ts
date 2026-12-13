@@ -128,7 +128,6 @@ export const SIZE_ROLES: { key: SizeRole; label: string; hint: string }[] = [
 export const SIZE_MIN = 70, SIZE_MAX = 150;
 /** Parts of the site whose text sizes can be set: the hero, every movable section, the footer. key → element id on the page. */
 export const SIZE_PARTS: { key: string; label: string; anchor: string }[] = [
-  { key: "hero", label: "Hero (top of the page)", anchor: "home" },
   ...SECTIONS.map((s) => ({ key: s.key as string, label: s.label, anchor: s.anchor as string })),
   { key: "footer", label: "Footer", anchor: "footer" },
 ];

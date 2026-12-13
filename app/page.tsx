@@ -38,6 +38,7 @@ export async function generateMetadata({ searchParams }: { searchParams: Promise
 
 // Each movable section; the order and visibility come from the dashboard (Layout tab).
 const BLOCKS: Record<SectionKey, () => React.ReactNode> = {
+  hero: () => <Hero />,
   letter: () => <PersonalLetter />,
   savedate: () => <SaveTheDate />,
   video: () => <SaveTheDateVideo />,
@@ -76,7 +77,6 @@ export default async function Page({ searchParams }: { searchParams: Promise<{ t
     <WeddingProvider value={content}>
       <Opening />
       <main>
-        <Hero />
         {order.map((k) => <Fragment key={k}>{k === "moments" ? <Moments photos={moments} /> : BLOCKS[k]()}</Fragment>)}
       </main>
       <Footer />

@@ -90,6 +90,12 @@ export default function SaveTheDate() {
             <a className="sd-btn" href={googleCalendarUrl(wedding)} target="_blank" rel="noopener noreferrer"><IconCalendar /> Google</a>
             <button className="sd-btn" onClick={() => downloadIcs(wedding)}><IconCalendar /> Apple / Outlook</button>
           </div>
+
+          <div className="sd-message">
+            <p className="sd-msg-eyebrow">With Grateful Hearts</p>
+            <p className="sd-msg-names">{wedding.groom} <span>&amp;</span> {wedding.bride}</p>
+            <p className="sd-msg-text">We invite you to join us as we receive the blessing of God on our marriage and share the joy of this beautiful beginning of our life together. We hope you&rsquo;ll be there to make our day even more special.</p>
+          </div>
         </div>
       </div>
     </section>

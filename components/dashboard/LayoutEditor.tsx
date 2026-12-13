@@ -63,7 +63,7 @@ export default function LayoutEditor({ order, hidden, inviteHidden, auto = {}, o
         <div className="db-layout-cols" aria-hidden><span>Site</span><span>Personal links</span></div>
 
         <ol className="db-layout">
-          <li className="db-layout-fixed"><span className="db-layout-pin">Top</span><div><strong>Opening envelope &amp; Hero</strong><small>Always first</small></div>
+          <li className="db-layout-fixed"><span className="db-layout-pin">Top</span><div><strong>Opening envelope</strong><small>Always first</small></div>
             <RowLinks href={viewUrl("home")} edit="couple" onEdit={onEdit} canView /></li>
 
           {list.map((k, i) => {

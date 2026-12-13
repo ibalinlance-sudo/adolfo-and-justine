@@ -24,7 +24,7 @@ export const defaultWedding = {
     title: "Adolfo & Justine · December 16, 2026 · Wedding Invitation",
     description: "Together with their families, Adolfo & Justine invite you to celebrate their wedding on Wednesday, December 16, 2026 at 3:00 PM, Casa Terrazola, Silang, Cavite. Open the invitation for the details and kindly RSVP.",
     // link preview shown in Messenger, Viber, WhatsApp, iMessage… (1200×630, ~60 KB) — made from public/og/newLinkPreview.png
-    image: "/og/link-preview-v2.jpg",
+    image: "/og/link-preview-v3.jpg",
   },
 
   // Background music. TikTok links can't be played directly — save the song as an mp3
@@ -310,7 +310,7 @@ export const defaultWedding = {
     cta: "Share your photos", // button under the wall, to Snap & Share's upload (empty = no button)
   },
 
-  // Page layout: order of the sections between the hero and the footer, and which are switched off.
+  // Page layout: order of the sections between the opening envelope and the footer, and which are switched off.
   layout: {
     order: [...DEFAULT_ORDER] as string[],
     hidden: [] as string[],
@@ -371,7 +371,7 @@ export const defaultWedding = {
       gallery: { m: "/images/gallery/IMG_5864.webp", d: "/images/gallery/IMG_5864.webp" },
       playlist: { m: "/images/gallery/IMG_5570.webp", d: "/images/gallery/IMG_5570.webp" },
       snap: { m: "/images/gallery/IMG_5890.webp", d: "/images/gallery/IMG_5890.webp" },
-      card: { d: "/images/gallery/IMG_5795.webp" },
+      card: { d: "/images/landscape/IMG_5795.webp" },
       // photos fanned out of the envelope, either side of the card (opening screen)
       envLeft: { m: "/images/gallery/IMG_5362.webp" },
       envRight: { m: "/images/gallery/IMG_5498.webp" },

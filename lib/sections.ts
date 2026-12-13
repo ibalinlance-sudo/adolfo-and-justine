@@ -1,6 +1,7 @@
-// The movable sections of the page, in their default order. The hero always comes first and the footer last.
+// The movable sections of the page, in their default order. The opening envelope always comes first and the footer last.
 // `anchor` is the section's id on the page; `edit` is the dashboard tab that edits its content; `menu` is its label in the site menu / footer (omit to keep it out of the menu).
 export const SECTIONS = [
+  { key: "hero", label: "We are getting married (hero)", note: "Photo slideshow, names and countdown", anchor: "home", edit: "couple" },
   { key: "letter", label: "Personal letter", note: "Only shown on personal invite links", anchor: "letter", edit: "invites" },
   { key: "savedate", label: "Save the Date", anchor: "save-the-date", menu: "Save the Date", edit: "couple" },
   { key: "video", label: "Save the Date video", note: "YouTube film — set the link in Photos & Video", anchor: "video", menu: "Our Film", edit: "photos" },
