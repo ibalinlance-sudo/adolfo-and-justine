@@ -1,4 +1,5 @@
 "use client";
+import SectionBanner from "./SectionBanner";
 import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import qrcode from "qrcode-generator";
@@ -111,12 +112,12 @@ export default function Venues() {
   return (
     <section id="details" className="section sec-ivory grain">
       <div className="container">
-        <header className="sec-head reveal">
+        <SectionBanner slot="venues" className="is-first">
           <p className="eyebrow">Ceremony and Reception</p>
           <h2 className="title">Where our new chapter begins</h2>
           <div className="rule" />
           <p className="sec-intro">We would be delighted to have you witness our exchange of vows and join us as we celebrate this beautiful milestone.</p>
-        </header>
+        </SectionBanner>
 
         <div className={`venues ${combined ? "is-combined" : ""}`}>
           {combined ? <Venue v={combined} i={0} wide />
@@ -125,11 +126,11 @@ export default function Venues() {
 
         {wedding.schedule.length > 0 && (
           <div className="schedule">
-            <header className="sec-head reveal">
+            <SectionBanner slot="schedule">
               <p className="eyebrow">Order of the Day</p>
               <h2 className="title">A Day to Remember</h2>
               <p className="sec-intro">Here&rsquo;s the glimpse of what we&rsquo;ve prepared for our special day.</p>
-            </header>
+            </SectionBanner>
             <ol className="tl reveal" style={{ ["--n" as string]: wedding.schedule.length }}>
               {wedding.schedule.map((s, i) => (
                 <li key={s.label + i} style={{ ["--i" as string]: i }}>

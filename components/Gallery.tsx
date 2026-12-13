@@ -1,4 +1,5 @@
 "use client";
+import SectionBanner from "./SectionBanner";
 import { useCallback, useEffect, useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import { IconCopy } from "./Icons";
@@ -26,12 +27,12 @@ export default function Gallery() {
   return (
     <section id="gallery" className="section sec-ivory">
       <div className="container">
-        <header className="sec-head reveal">
+        <SectionBanner slot="gallery" className="is-first">
           <p className="eyebrow">Gallery</p>
           <h2 className="title">Love, <em>Captured</em></h2>
           <div className="rule" />
           <p className="sec-intro">A few favorite frames from our journey to forever.</p>
-        </header>
+        </SectionBanner>
         {wedding.hashtag && (
           <div className="gal-tag reveal">
             <p className="gal-tag-hint">Help us capture! Please share your photos and videos with us using our official hashtag</p>

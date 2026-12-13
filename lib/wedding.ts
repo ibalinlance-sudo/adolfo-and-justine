@@ -249,8 +249,7 @@ export const defaultWedding = {
     title: "A Little Note Before the Big Day",
     intro: "Just a few things to make our celebration extra special.",
     photos: [
-      "/images/portrait/coupless%20(75).webp", "/images/portrait/coupless%20(97).webp",
-      "/images/portrait/coupless%20(55).webp", "/images/portrait/coupless%20(93).webp",
+      "/images/gallery/IMG_5869.webp", "/images/gallery/IMG_5823.webp", "/images/gallery/IMG_6013.webp", "/images/gallery/IMG_6006.webp",
     ] as string[],
     items: [
       { title: "Arrival", text: "We kindly encourage you to arrive on time so you can settle in comfortably before the ceremony begins. We wouldn't want you to miss a moment of our special day!" },
@@ -356,27 +355,30 @@ export const defaultWedding = {
   // m = portrait crop for phones, d = landscape crop for desktop (either may be missing).
   photos: {
     slots: {
-      hero: { m: "/images/hero-m.webp", d: "/images/hero-d.webp" },
-      savedate: { m: "/images/savedate-m.webp", d: "/images/savedate-d.webp" },
+      hero: { m: "/images/gallery/IMG_5590.webp", d: "/images/gallery/IMG_5590.webp" },
+      savedate: { m: "/images/gallery/IMG_5395.webp", d: "/images/gallery/IMG_5395.webp" },
       ceremony: { d: "/images/ceremony-d.webp" },
       reception: { d: "/images/reception-d.webp" },
       stay: { m: "/images/portrait/coupless%20(92).webp", d: "/images/landscape/coupless%20(14).webp" },
-      dresscode: { m: "/images/dresscode-m.webp", d: "/images/dresscode-d.webp" },
+      dresscode: { m: "/images/gallery/IMG_5420.webp", d: "/images/gallery/IMG_5420.webp" },
       entourage: { m: "/images/entourage-m.webp", d: "/images/entourage-d.webp" },
-      rsvp: { m: "/images/rsvp-m.webp", d: "/images/rsvp-d.webp" },
-      thanks: { m: "/images/thanks-m.webp", d: "/images/thanks-d.webp" },
-      card: { d: "/images/landscape/coupless%20(6).webp" },
+      rsvp: { m: "/images/gallery/IMG_5528.webp", d: "/images/gallery/IMG_5528.webp" },
+      thanks: { m: "/images/gallery/IMG_5576.webp", d: "/images/gallery/IMG_5576.webp" },
+      // section banners: the photo at the top of the section, fading into the paper (components/SectionBanner.tsx)
+      venues: { m: "/images/gallery/IMG_5802.webp", d: "/images/gallery/IMG_5802.webp" },
+      schedule: { m: "/images/gallery/IMG_5622.webp", d: "/images/gallery/IMG_5622.webp" },
+      gifts: { m: "/images/gallery/IMG_5383.webp", d: "/images/gallery/IMG_5383.webp" },
+      gallery: { m: "/images/gallery/IMG_5864.webp", d: "/images/gallery/IMG_5864.webp" },
+      playlist: { m: "/images/gallery/IMG_5570.webp", d: "/images/gallery/IMG_5570.webp" },
+      snap: { m: "/images/gallery/IMG_5890.webp", d: "/images/gallery/IMG_5890.webp" },
+      card: { d: "/images/gallery/IMG_5795.webp" },
       // photos fanned out of the envelope, either side of the card (opening screen)
-      envLeft: { m: "/images/portrait/coupless%20(31).webp" },
-      envRight: { m: "/images/portrait/coupless%20(44).webp" },
-      envCenter: { m: "/images/portrait/coupless%20(21).webp" },
+      envLeft: { m: "/images/gallery/IMG_5362.webp" },
+      envRight: { m: "/images/gallery/IMG_5498.webp" },
+      envCenter: { m: "/images/gallery/IMG_5802.webp" },
     } as Record<PhotoSlotKey, PhotoSlot>,
     // Save the Date top photo on phones: crossfades through these portrait photos (empty = use the slot above)
-    savedateSlides: [
-      "/images/portrait/coupless%20(1).webp",
-      "/images/portrait/coupless%20(63).webp",
-      "/images/portrait/coupless%20(78).webp",
-    ] as string[],
+    savedateSlides: ["/images/gallery/IMG_5395.webp", "/images/gallery/IMG_5403.webp", "/images/gallery/IMG_5408.webp", "/images/gallery/IMG_5409.webp"] as string[],
     gallery: [
       "/images/g1-m.webp", "/images/g2-d.webp", "/images/g3-m.webp", "/images/g4-d.webp",
       "/images/g5-m.webp", "/images/g6-d.webp", "/images/g7-m.webp", "/images/g8-d.webp",
@@ -385,11 +387,16 @@ export const defaultWedding = {
     // hero background slideshow (crossfades in a loop); phone = portrait, computer = landscape.
     // Photos used in Save the Date are skipped automatically (components/Hero.tsx).
     heroSlides: [
-      { m: "/images/portrait/coupless%20(20).webp", d: "/images/hero-d.webp" },
-      { m: "/images/g1-m.webp", d: "/images/g2-d.webp" },
-      { m: "/images/g3-m.webp", d: "/images/g4-d.webp" },
-      { m: "/images/portrait/coupless%20(13).webp", d: "/images/g6-d.webp" },
-      { m: "/images/g7-m.webp", d: "/images/g8-d.webp" },
+      { m: "/images/gallery/IMG_5590.webp", d: "/images/gallery/IMG_5590.webp" },
+      { m: "/images/gallery/IMG_5475.webp", d: "/images/gallery/IMG_5475.webp" },
+      { m: "/images/gallery/IMG_5485.webp", d: "/images/gallery/IMG_5485.webp" },
+      { m: "/images/gallery/IMG_5496.webp", d: "/images/gallery/IMG_5496.webp" },
+      { m: "/images/gallery/IMG_5506.webp", d: "/images/gallery/IMG_5506.webp" },
+      { m: "/images/gallery/IMG_5529.webp", d: "/images/gallery/IMG_5529.webp" },
+      { m: "/images/gallery/IMG_5556.webp", d: "/images/gallery/IMG_5556.webp" },
+      { m: "/images/gallery/IMG_5606.webp", d: "/images/gallery/IMG_5606.webp" },
+      { m: "/images/gallery/IMG_5620.webp", d: "/images/gallery/IMG_5620.webp" },
+      { m: "/images/gallery/IMG_5628.webp", d: "/images/gallery/IMG_5628.webp" },
     ] as { m?: string; d?: string }[],
     // opening-screen collage: exactly 12 prints (positions are fixed in CSS .c1 … .c12)
     collage: Array.from({ length: 12 }, (_, i) => `/images/c${i + 1}.webp`) as string[],
@@ -423,6 +430,12 @@ export const photoSlotInfo = {
   entourage: "Entourage banner",
   rsvp: "RSVP background",
   thanks: "Thank You background",
+  venues: "Ceremony and Reception banner",
+  schedule: "Order of the Day banner",
+  gifts: "Gifts banner",
+  gallery: "Gallery banner",
+  playlist: "Playlist banner",
+  snap: "Snap & Share banner",
   card: "Invitation card (inside the envelope)",
   envLeft: "Envelope photo — left of the card",
   envRight: "Envelope photo — right of the card",

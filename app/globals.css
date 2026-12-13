@@ -2377,19 +2377,8 @@ h1, h2, h3, h4, p { margin: 0; }
 @media (prefers-reduced-motion: reduce) { .snap-done-wrap, .snap-done, .snap-done-seal svg { animation: none; } }
 
 /* ─── Adolfo & Justine: watercolor page, gold names, wax seal picture, gold sprinkles ─── */
-/* One continuous sheet of watercolor paper behind the whole page (it scrolls with it; no fixed layer, no cut lines
-   between sections): burgundy-and-gold washes run down both edges as seamless strips, the centre stays clean for reading.
-   The light sections are transparent so the paper flows from one into the next. */
-main {
-  background:
-    var(--glints),
-    linear-gradient(90deg, rgba(253, 246, 243, .18), rgba(253, 246, 243, 0) 22%, rgba(253, 246, 243, 0) 78%, rgba(253, 246, 243, .18)),
-    url("/decoration/wash-left.webp") left 0 top 0 / var(--wash-w) auto repeat-y,
-    url("/decoration/wash-right.webp") right 0 top 38vh / var(--wash-w) auto repeat-y,
-    var(--ivory);
-  --wash-w: clamp(54px, 15vw, 300px);
-}
-@media (max-width: 560px) { main { --wash-w: 46px; } }
+/* plain ivory paper behind the page; each light section adds its own corner washes (below) */
+main { background: var(--glints), var(--ivory); }
 /* tiny gold glints scattered over the light sections, on top of their translucent wash */
 :root {
   --glints:
@@ -2403,6 +2392,22 @@ main {
 }
 .sec-ivory, .sec-cream { background: transparent; }
 main.sec-ivory { background: var(--ivory); }
+/* every light section is its own watercolor sheet: burgundy-and-gold washes in two opposite corners,
+   alternating top-right/bottom-left and top-left/bottom-right down the page; the centre stays clean for reading */
+main > section:is(.sec-ivory, .sec-cream, .invite) {
+  --corner: clamp(118px, 30vw, 430px);
+  background:
+    url("/decoration/corner-tr.webp") right top / var(--corner) auto no-repeat,
+    url("/decoration/corner-bl.webp") left bottom / var(--corner) auto no-repeat,
+    var(--glints), var(--ivory);
+}
+main > section:is(.sec-ivory, .sec-cream, .invite):nth-of-type(even) {
+  background:
+    url("/decoration/corner-tl.webp") left top / var(--corner) auto no-repeat,
+    url("/decoration/corner-br.webp") right bottom / var(--corner) auto no-repeat,
+    var(--glints), var(--ivory);
+}
+@media (max-width: 560px) { main > section:is(.sec-ivory, .sec-cream, .invite) { --corner: clamp(96px, 30vw, 150px); } }
 
 /* the couple's calligraphy name, in gold foil */
 .couple-name {
@@ -2567,3 +2572,25 @@ main.sec-ivory { background: var(--ivory); }
 .act-n { display: block; font-family: var(--font-display); font-style: italic; font-size: 1.6rem; line-height: 1; color: var(--gold); }
 .act-title { margin-top: 10px; font-family: var(--font-display); font-weight: 600; font-size: .82rem; letter-spacing: .2em; text-transform: uppercase; color: var(--wine); }
 .act-text { margin-top: 8px; font-family: var(--font-body); font-size: 1rem; line-height: 1.6; color: var(--ink-soft); }
+
+/* ─── Section banners (components/SectionBanner.tsx): the photo across the top of a section, fading into the paper
+   at the bottom, with the heading over the faded part (the Dress Code look) ─── */
+.sec-banner {
+  position: relative; width: 100vw; margin: 0 0 clamp(36px, 6vw, 56px) calc(50% - 50vw);
+  min-height: clamp(440px, 74vh, 680px); display: flex; flex-direction: column; justify-content: flex-end;
+  text-align: center; padding: 0 20px clamp(8px, 2vw, 20px);
+  --fade-to: var(--ivory); --fade-rgb: 253, 246, 243;
+}
+.sec-banner .bg-photo { -webkit-mask: linear-gradient(180deg, #000 38%, transparent 92%); mask: linear-gradient(180deg, #000 38%, transparent 92%); }
+.sec-banner .bg-photo img { object-position: 50% 22%; }
+.sec-banner .shade { inset: 0 0 -2px; background: linear-gradient(180deg, rgba(var(--fade-rgb), 0) 34%, rgba(var(--fade-rgb), .72) 70%, var(--fade-to) 94%); }
+.sec-banner-inner { position: relative; z-index: 2; max-width: 640px; margin: 0 auto; }
+.sec-banner .eyebrow { color: var(--ink-soft); }
+/* the first thing in a section: sit flush with the section's top edge */
+.section > .container > .sec-banner.is-first { margin-top: calc(-1 * clamp(80px, 12vw, 140px)); }
+.snap .sec-banner.is-first { margin-top: calc(-1 * clamp(80px, 12vw, 130px)); }
+.schedule > .sec-banner { margin-top: clamp(56px, 9vw, 96px); }
+/* on the burgundy Snap & Share section the photo melts into wine instead of paper */
+.sec-banner.is-dark { --fade-to: rgb(var(--fade-rgb)); --fade-rgb: 92, 14, 31; }
+.sec-banner.is-dark .eyebrow { color: var(--gold-soft); }
+@media (max-width: 560px) { .sec-banner { min-height: clamp(400px, 70vh, 560px); } }

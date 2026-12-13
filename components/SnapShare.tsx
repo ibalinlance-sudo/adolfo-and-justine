@@ -1,4 +1,5 @@
 "use client";
+import SectionBanner from "./SectionBanner";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import qrcode from "qrcode-generator";
@@ -159,11 +160,11 @@ export default function SnapShare() {
       </div>
 
       <div className="snap-inner">
-        <header className="snap-head reveal">
+        <SectionBanner slot="snap" dark className="is-first snap-head">
           {snap?.eyebrow !== "" && <p className="snap-eyebrow">{snap?.eyebrow ?? "Snap & Share"}</p>}
           <h2 className="snap-title">{snap?.title || "Capture the Moments"}</h2>
           {snap?.intro && <p className="snap-intro">{snap.intro}</p>}
-        </header>
+        </SectionBanner>
 
         <div className={`snap-panel reveal d1 ${parts.length === 2 ? "is-two" : parts.length === 1 ? "is-one" : ""}`}>
           <span className="snap-seal" aria-hidden><Monogram /></span>

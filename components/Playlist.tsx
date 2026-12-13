@@ -1,4 +1,5 @@
 "use client";
+import SectionBanner from "./SectionBanner";
 // Wedding playlist: favourite songs from YouTube. While a track plays, the background song steps aside
 // ("wedding:music-hold"); when the guest pauses or stops, or the list ends, it carries on ("wedding:music-release").
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -104,12 +105,12 @@ export default function Playlist() {
   return (
     <section id="playlist" className="section sec-cream pl">
       <div className="container">
-        <header className="sec-head reveal">
+        <SectionBanner slot="playlist" className="is-first">
           <p className="eyebrow">Our Wedding Playlist</p>
           <h2 className="title">Press <em>play!</em></h2>
           <div className="rule" />
           {wedding.playlist?.intro && <p className="pl-intro">{wedding.playlist.intro}</p>}
-        </header>
+        </SectionBanner>
 
         <div className="pl-box reveal d1">
           {/* now playing: the YouTube player (shown while a song is chosen) */}

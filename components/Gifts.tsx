@@ -1,4 +1,5 @@
 "use client";
+import SectionBanner from "./SectionBanner";
 import { useState } from "react";
 import { useWedding } from "./WeddingProvider";
 import Monogram from "./Monogram";
@@ -23,11 +24,11 @@ export default function Gifts() {
   return (
     <section id="gifts" className="section sec-cream grain center gifts">
       <div className="container">
-        <header className="reveal">
+        <SectionBanner slot="gifts" className="is-first">
           <p className="gifts-script">With Gratitude</p>
           <h2 className="title">Gift Suggestion</h2>
           <div className="rule" />
-        </header>
+        </SectionBanner>
         <p className="gifts-intro reveal d1">{intro}</p>
 
         {accounts.length > 1 && (
