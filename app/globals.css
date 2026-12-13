@@ -2421,98 +2421,37 @@ main { background: var(--glints), var(--ivory); }
 }
 .sec-ivory, .sec-cream { background: transparent; }
 main.sec-ivory { background: var(--ivory); }
-/* every light section is its own watercolor sheet: burgundy-and-gold washes in two opposite corners,
-   alternating top-right/bottom-left and top-left/bottom-right down the page; the centre stays clean for reading */
+/* every light section is its own watercolor sheet: burgundy-and-gold washes in both bottom corners (like the
+   Save the Date); the centre stays clean for reading */
 main > section:is(.sec-ivory, .sec-cream, .invite) {
   --corner: clamp(118px, 30vw, 430px);
   background:
-    url("/decoration/corner-tr.webp") right top / var(--corner) auto no-repeat,
     url("/decoration/corner-bl.webp") left bottom / var(--corner) auto no-repeat,
-    var(--glints), var(--ivory);
-}
-main > section:is(.sec-ivory, .sec-cream, .invite):nth-of-type(even) {
-  background:
-    url("/decoration/corner-tl.webp") left top / var(--corner) auto no-repeat,
     url("/decoration/corner-br.webp") right bottom / var(--corner) auto no-repeat,
     var(--glints), var(--ivory);
 }
 @media (max-width: 560px) { main > section:is(.sec-ivory, .sec-cream, .invite) { --corner: clamp(96px, 30vw, 150px); } }
-
-/* each section gets its own arrangement of watercolor pieces (components/SectionDecor.tsx, art from scripts/make-decor.mjs):
-   an edge along the bottom, blooms in the corners, or both. They sit in a .decor layer behind the content and sway like a slow wave. */
-main > section {
-  --strip-room: clamp(40px, 11vw, 160px);          /* extra space under the content so the bottom wash sits below it */
-}
-/* (by id, so the generic corner washes above never show, not even before the page script runs) */
-main > :is(#letter, #love-story, #reminders, #invitation, #playlist, #details, #dress-code, #gallery, #where-to-stay, #gifts, #entourage) {
-  position: relative; isolation: isolate; background: var(--glints), var(--ivory);
-}
-main > #invitation { background: radial-gradient(ellipse 70% 60% at 50% 45%, #fff 0%, var(--ivory) 100%); }
-.decor { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; animation: decorIn 1.2s ease both; }
-@keyframes decorIn { from { opacity: 0; } }
-.decor img {
-  position: absolute; display: block; height: auto; max-width: none;
-  will-change: transform; animation: decorWave 9s ease-in-out infinite alternate;
-}
-/* corners overhang the edges a little so the sway never uncovers a sliver of paper; each sways from its own corner */
-.decor-md { width: clamp(150px, 34vw, 440px); }
-.decor-sm { width: clamp(130px, 26vw, 340px); }
-.decor-tall { width: clamp(118px, 30vw, 430px); }
-@media (max-width: 560px) { .decor-tall { width: clamp(96px, 30vw, 150px); } }
-.decor-tl { top: -14px; left: -14px; transform-origin: 0 0; }
-.decor-tr { top: -14px; right: -14px; transform-origin: 100% 0; }
-.decor-bl { bottom: -14px; left: -14px; transform-origin: 0 100%; }
-.decor-br { bottom: -14px; right: -14px; transform-origin: 100% 100%; }
-.decor-tr, .decor-bl { animation-direction: alternate-reverse; }
-/* bottom edges: wider than the page, rolling side to side and swelling like a slow tide */
-.decor-bottom { left: 50%; bottom: -12px; width: max(108%, 720px); translate: -50% 0; transform-origin: 50% 100%; animation-name: decorTide; animation-duration: 8s; }
-.decor-bottom.decor-full { width: 108%; }
-.decor img:nth-child(2) { animation-duration: 11s; animation-delay: -3s; }
-.decor img:nth-child(3) { animation-duration: 10s; animation-delay: -6s; }
-.decor img:nth-child(4) { animation-duration: 12s; animation-delay: -2s; }
-@keyframes decorWave {
-  0% { transform: skewX(-1.6deg) skewY(.8deg) scale(1); }
-  100% { transform: skewX(1.6deg) skewY(-.8deg) scale(1.045); }
-}
-@keyframes decorTide {
-  0% { transform: translateX(-1.8%) skewX(-1.2deg) scaleY(.95); }
-  100% { transform: translateX(1.8%) skewX(1.2deg) scaleY(1.06); }
-}
-/* Ceremony & Reception: a watercolor edge behind the bottom of the venue card; it runs on under the Order of the Day photo,
-   so there is no strip of plain paper between the wash and the photo */
+/* Ceremony & Reception: washes in both bottom corners of the venue cards, reaching the edges of the screen
+   (they sit behind the cards, so they only show in the margins) */
 main > #details { overflow-x: clip; }
 .venues { position: relative; isolation: isolate; }
 .venues::after {
   content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: 50%; width: 108vw; translate: -50% 0; transform-origin: 50% 100%;
-  bottom: calc(-1 * clamp(110px, 16vw, 180px)); height: clamp(190px, 34vw, 400px);
-  background: url("/decoration/sections/sweep.webp") center bottom / 100% auto no-repeat;
-  animation: decorTide 8s ease-in-out infinite alternate;
+  /* runs on through the gap and into the top of the Order of the Day photo */
+  left: 50%; bottom: calc(-1 * clamp(28px, 5vw, 56px) - 40px); width: 100vw; translate: -50% 0; height: calc(var(--corner) * 1180 / 660);
+  background:
+    url("/decoration/corner-bl.webp") left bottom / var(--corner) auto no-repeat,
+    url("/decoration/corner-br.webp") right bottom / var(--corner) auto no-repeat;
 }
-/* Order of the Day: a crimson bloom in each bottom corner. On computers they sit in the empty margins either side of the
-   timeline (sized to that margin, so they never cover the text); on phones they sit just under the last item. */
-.schedule { position: relative; isolation: isolate; }
-.schedule::after {
-  --w: clamp(130px, calc((100vw - 1040px) / 2 + 90px), 380px);
-  content: ""; position: absolute; z-index: -1; pointer-events: none;
-  left: 50%; width: 104vw; translate: -50% 0; transform-origin: 50% 100%;
-  bottom: calc(-1 * clamp(56px, 8vw, 84px)); height: calc(var(--w) * .85);
-  background: url("/decoration/sections/corner-b-bl.webp") left bottom / var(--w) auto no-repeat,
-    url("/decoration/sections/corner-a-br.webp") right bottom / var(--w) auto no-repeat;
-  animation: decorTide 10s ease-in-out -4s infinite alternate;
+/* Reminders: a wash in all four corners */
+main > section#reminders {
+  background:
+    url("/decoration/corner-tl.webp") left top / var(--corner) auto no-repeat,
+    url("/decoration/corner-tr.webp") right top / var(--corner) auto no-repeat,
+    url("/decoration/corner-bl.webp") left bottom / var(--corner) auto no-repeat,
+    url("/decoration/corner-br.webp") right bottom / var(--corner) auto no-repeat,
+    var(--glints), var(--ivory);
 }
-@media (max-width: 899px) {
-  .schedule { padding-bottom: 46px; }
-  .schedule::after { --w: clamp(120px, 34vw, 190px); }
-}
-/* narrower computers: the margins are slim, so leave the blooms a little room under the timeline */
-@media (min-width: 900px) and (max-width: 1279px) { .schedule { padding-bottom: 36px; } }
-@media (prefers-reduced-motion: reduce) { .decor img, .venues::after, .schedule::after { animation: none; } }
-/* room under the content for the bottom washes */
-main > :is(#letter, #love-story, #playlist, #gallery) { padding-bottom: calc(clamp(80px, 12vw, 140px) + var(--strip-room)); }
-main > #invitation { padding-bottom: calc(clamp(72px, 12vw, 130px) + var(--strip-room)); }
-main > :is(#dress-code, #where-to-stay) { padding-bottom: var(--strip-room); }
-main > #gifts { padding-bottom: calc(clamp(80px, 12vw, 140px) + var(--strip-room) * .5); }
 
 /* the couple's calligraphy name, in gold foil */
 .couple-name {
@@ -2686,7 +2625,12 @@ main > #gifts { padding-bottom: calc(clamp(80px, 12vw, 140px) + var(--strip-room
 /* the first thing in a section: sit flush with the section's top edge */
 .section > .container > .sec-banner.is-first { margin-top: calc(-1 * clamp(80px, 12vw, 140px)); }
 .snap .sec-banner.is-first { margin-top: calc(-1 * clamp(80px, 12vw, 130px)); }
-.schedule > .sec-banner { margin-top: clamp(56px, 9vw, 96px); }
+/* Order of the Day follows the venue cards closely, its photo fading in at the top so there is no hard band of paper */
+.schedule { margin-top: clamp(28px, 5vw, 56px); }
+.schedule > .sec-banner .bg-photo {
+  -webkit-mask: linear-gradient(180deg, transparent 0, #000 14%, #000 38%, transparent 92%);
+  mask: linear-gradient(180deg, transparent 0, #000 14%, #000 38%, transparent 92%);
+}
 /* on the burgundy Snap & Share section the photo melts into wine instead of paper */
 .sec-banner.is-dark { --fade-to: rgb(var(--fade-rgb)); --fade-rgb: 92, 14, 31; }
 .sec-banner.is-dark .eyebrow { color: var(--gold-soft); }
