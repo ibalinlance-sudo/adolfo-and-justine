@@ -5,13 +5,14 @@ import type { CustomRole, Invite, InviteStatus, Wedding } from "./wedding";
 // The site shows only Approved people; the dashboard shows everyone with their status.
 
 export type Group =
-  | "parentsGroom" | "parentsBride" | "ninongs" | "ninangs" | "candleSponsors" | "veilSponsors" | "cordSponsors"
+  | "officiant" | "parentsGroom" | "parentsBride" | "ninongs" | "ninangs" | "candleSponsors" | "veilSponsors" | "cordSponsors"
   | "bestMan" | "maidOfHonor" | "groomSquad" | "brideSquad" | "bearers" | "flowerGirls" | "custom";
 export type Slot = { group: Group; sub?: string }; // sub = bearer title ("Ring Bearer") or a custom role's label
 
 // In the order of the printed entourage. (Keys kept from earlier versions so saved invites keep their place:
 // maidOfHonor = Matron of Honor, groomSquad = Groomsmen, brideSquad = Bridesmaid, ninongs/ninangs = Principal Sponsors.)
 export const GROUPS: { key: Group; label: string; add: string }[] = [
+  { key: "officiant", label: "Officiating Minister", add: "Add officiating minister" },
   { key: "parentsGroom", label: "Parents of the Groom", add: "Add parent of the groom" },
   { key: "parentsBride", label: "Parents of the Bride", add: "Add parent of the bride" },
   { key: "ninongs", label: "Principal Sponsors · Ninong", add: "Add ninong" },
@@ -49,8 +50,25 @@ export function customRoleOf(role: string, custom: CustomRole[] = []): CustomRol
   return custom.find((c) => { const a = roleCore(c.ask), l = roleCore(c.label); return (!!a && r === a) || (!!l && r === l); });
 }
 
-/** Which entourage group an invite's role points to, or null for a guest-only invite. */
+// "Officiating Minister" can be added to another role: "our Ninong & Officiating Minister" is in both groups
+const OFFICIANT = /\s*(?:&|\band\b|,|\/|\+)?\s*(?:\b(?:our|the)\s+)?(?:officiating\s+minister|officiant|minister)\b\s*(?:&|\band\b|,|\/|\+)?\s*/gi;
+
+/** Every entourage group a role puts someone in (officiant first). */
+export function slotsOf(role: string, custom: CustomRole[] = []): Slot[] {
+  const full = (role || "").trim();
+  const rest = full.replace(OFFICIANT, " ").trim();
+  const main = rest ? primarySlot(rest, custom) : null;
+  return [...(rest !== full ? [{ group: "officiant" as Group }] : []), ...(main ? [main] : [])];
+}
+
+/** Which entourage group an invite's role points to, or null for a guest-only invite.
+ *  An officiant who also has another role (Ninong) counts as that role here. */
 export function slotOf(role: string, custom: CustomRole[] = []): Slot | null {
+  const all = slotsOf(role, custom);
+  return all[all.length - 1] ?? null;
+}
+
+function primarySlot(role: string, custom: CustomRole[]): Slot | null {
   const r = (role || "").toLowerCase().replace(/[’']/g, "'");
   // parents and the three secondary sponsors are built in now (they win over an older custom role of the same name)
   if (/parent|father|mother/.test(r) && /groom/.test(r)) return { group: "parentsGroom" };
@@ -77,6 +95,7 @@ export function slotOf(role: string, custom: CustomRole[] = []): Slot | null {
 /** The "Will you be …?" text for a group. */
 export function roleFor(s: Slot, w: Pick<Wedding, "groom" | "bride">): string {
   switch (s.group) {
+    case "officiant": return "our Officiating Minister";
     case "parentsGroom": return "one of the Parents of the Groom";
     case "parentsBride": return "one of the Parents of the Bride";
     case "ninongs": return "our Ninong";
@@ -116,8 +135,7 @@ export type Member = { invite: Invite; index: number; sub?: string };
 export function groupInvites(invites: Invite[], custom: CustomRole[] = [], keep: (i: Invite) => boolean = () => true): Record<Group, Member[]> {
   const out = Object.fromEntries(GROUPS.map((g) => [g.key, [] as Member[]])) as Record<Group, Member[]>;
   invites.forEach((invite, index) => {
-    const s = slotOf(invite.role, custom);
-    if (s && keep(invite)) out[s.group].push({ invite, index, sub: s.sub });
+    if (keep(invite)) slotsOf(invite.role, custom).forEach((s) => out[s.group].push({ invite, index, sub: s.sub }));
   });
   return out;
 }

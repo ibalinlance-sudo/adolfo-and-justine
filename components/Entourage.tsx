@@ -127,6 +127,7 @@ export default function Entourage() {
       <div className="section entourage">
         <div className="container ent-wrap">
 
+          {g.officiant.length > 0 && <Single col={{ title: "Officiating Minister", names: names("officiant") }} />}
           <Pair left={{ title: "Parents of the Groom", names: names("parentsGroom") }} right={{ title: "Parents of the Bride", names: names("parentsBride") }} />
           <Split title="Principal Sponsors" left={names("ninongs")} right={names("ninangs")} />
           <Trio cols={[

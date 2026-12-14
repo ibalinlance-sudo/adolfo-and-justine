@@ -6,6 +6,7 @@ import { Icon } from "./icons";
 
 // same sequence as the Entourage on the website
 const CARDS: { title: string; groups: Group[]; cols?: 2 | 3 }[] = [
+  { title: "Officiating minister", groups: ["officiant"] },
   { title: "Parents", groups: ["parentsGroom", "parentsBride"] },
   { title: "Principal sponsors", groups: ["ninongs", "ninangs"] },
   { title: "Secondary sponsors", groups: ["candleSponsors", "veilSponsors", "cordSponsors"], cols: 3 },
